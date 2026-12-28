@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" href="icon-192.png" />
-<title>ZorroBudget v2.7 — Mobile &amp; Web Command Center</title>
+<title>ZorroBudget v2.8 — Mobile &amp; Web Command Center</title>
 <style>
   :root {
     --bg: #070b14; --panel: #0f172a; --panel-alt: #162033; --panel-hover: #1e293b;
@@ -220,6 +220,19 @@
   body.mobile-mode #ledgerTab table { font-size: 0.74rem; } body.mobile-mode #ledgerTab td:first-child { white-space: nowrap; } body.mobile-mode #ledgerTab td:nth-child(2) { overflow-wrap: anywhere; }
   body.mobile-mode #ledgerTab .pill { font-size: 0.64rem; padding: 2px 5px; border-radius: 6px; } body.mobile-mode #ledgerTab th, body.mobile-mode #ledgerTab td { padding: 7px 4px; }
   body.mobile-mode.quiet .alerts-banner, body.mobile-mode.quiet .dad-banner { display: none !important; }
+  [hidden] { display: none !important; }
+  .card h3 { margin: 0 0 8px; font-size: 0.95rem; }
+  .svgc { width: 100%; height: auto; display: block; background: #090f1d; border: 1px solid var(--border); border-radius: 8px; } .svgc text { fill: #94a3b8; font: 11px system-ui, sans-serif; } .svgc .sv { cursor: pointer; } .svgc .sv:hover rect:first-of-type { fill: rgba(56,189,248,0.10); }
+  .mrow { display: grid; gap: 5px; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-bottom: 8px; justify-content: stretch; }
+  .mr-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; } .mr-b { display: grid; grid-template-columns: 42px 1fr 64px; gap: 3px 8px; align-items: center; width: 100%; font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; } .mr-b span:nth-child(3n) { text-align: right; }
+  .mr-r { font-size: 0.78rem; color: var(--muted); font-weight: 400; } #monthList { max-height: 460px; overflow-y: auto; }
+  .hb { display: grid; grid-template-columns: minmax(90px, 1fr) 1.3fr auto; gap: 8px; width: 100%; align-items: center; background: none; border: none; padding: 7px 4px; font-weight: 500; text-align: left; justify-content: stretch; }
+  .dv { display: grid; grid-template-columns: minmax(90px, 1fr) 1.2fr 66px; gap: 8px; width: 100%; align-items: center; background: none; border: none; padding: 6px 2px; font-weight: 500; text-align: left; justify-content: stretch; } .dv span:last-child { text-align: right; } .dv-t { position: relative; height: 12px; background: linear-gradient(90deg, transparent calc(50% - 1px), var(--border) calc(50% - 1px), var(--border) calc(50% + 1px), transparent calc(50% + 1px)); } .dv-t i { position: absolute; top: 0; height: 12px; border-radius: 3px; }
+  .lnk { background: none; border: none; padding: 0; min-height: 0 !important; color: var(--text); font-weight: 500; text-align: left; text-decoration: underline; text-decoration-color: var(--border); display: inline; overflow-wrap: anywhere; }
+  .trip-box { border: 1px solid var(--cyan); border-radius: 10px; padding: 12px; margin-bottom: 12px; } .tc { display: grid; grid-template-columns: 24px 1fr auto; gap: 8px; align-items: center; padding: 8px 2px; border-bottom: 1px solid var(--border); font-size: 0.86rem; overflow-wrap: anywhere; } .tc input { width: 18px; height: 18px; }
+  .comp-row { width: 100%; background: none; border: none; text-align: left; font-weight: 500; justify-content: stretch; } .pp-del { background: none; border: none; padding: 0 4px; min-height: 0 !important; color: inherit; } .goal-sel { font-size: 0.78rem !important; }
+  #modalContent .kpi-sub { overflow-wrap: anywhere; } body.mobile-mode .per button { padding: 8px 10px; } body.mobile-mode .hb, body.mobile-mode .dv { min-height: 42px; }
+  body.mobile-mode #goalsTab th, body.mobile-mode #goalsTab td { padding: 6px 4px; } body.mobile-mode #goalsTab .goal-sel { max-width: 92px; padding: 6px 4px !important; font-size: 0.8rem !important; } body.mobile-mode #goalsTab input[type="number"] { width: 72px !important; padding: 6px 4px !important; }
   main, .tab-panel.active { grid-template-columns: minmax(0, 1fr); } .chart-grid > *, .modal-split > *, .more-grid > * { min-width: 0; }
   @media (max-width: 820px) { .modal-split { grid-template-columns: minmax(0, 1fr); } }
   .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
@@ -230,7 +243,7 @@
 
 <header>
   <div class="brand">
-    <h1>ZorroBudget v2.7</h1>
+    <h1>ZorroBudget v2.8</h1>
     <span class="badge badge-green">Offline</span>
   </div>
   <div class="toolbar">
@@ -265,7 +278,9 @@
   <!-- Desktop Tabs -->
   <div class="tabs">
     <button type="button" class="tab-btn active" data-tab="simTab">Can I Buy This?</button>
-    <button type="button" class="tab-btn" data-tab="dashTab">Command Dashboard</button>
+    <button type="button" class="tab-btn" data-tab="dashTab">Dashboard</button>
+    <button type="button" class="tab-btn" data-tab="extraTab">Extra Money</button>
+    <button type="button" class="tab-btn" data-tab="tripsTab">Trips</button>
     <button type="button" class="tab-btn" data-tab="triageTab">Triage (<span id="triageCount">0</span>)</button>
     <button type="button" class="tab-btn" data-tab="ledgerTab">Ledger</button>
     <button type="button" class="tab-btn" data-tab="goalsTab">Goals &amp; Sinking</button>
@@ -328,6 +343,10 @@
           <label>Category</label>
           <select id="simItemCat"></select>
         </div>
+        <div class="form-row">
+          <label>Paid from</label>
+          <select id="simPay"><option value="">Automatic</option><option value="budget">Monthly budget</option><option value="extra">Extra money</option></select>
+        </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
           <button type="button" id="simCheckBtn" class="primary">Run Check</button>
           <button type="button" id="simParkBtn">Park 48h</button>
@@ -376,17 +395,16 @@
         <button type="button" id="presetAll">All</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+        <label style="font-size:0.78rem;color:var(--muted);">Show <select id="viewSel" class="inline-inp"><option value="one">Budget life (one income)</option><option value="all">Everything</option></select></label>
         <label style="font-size:0.78rem;color:var(--muted);"><input type="checkbox" id="catchUpModeChk" /> Hide Missions giving</label>
-        <label style="font-size:0.78rem;color:var(--muted);"><input type="checkbox" id="normalChk" /> Normal month (no one-offs)</label>
-        <label style="font-size:0.78rem;color:var(--muted);"><input type="checkbox" id="excludeTransfersChk" checked /> Excl. CC/Transfers</label>
       </div>
     </div>
 
     <div class="kpi-grid">
-      <div class="card kpi-card" data-drill="income"><div class="kpi-title">Real Income (Click for Graph)</div><div class="kpi-val amt-pos" id="kpiIn">$0</div><div class="kpi-sub" id="kpiInSub"></div></div>
-      <div class="card kpi-card" data-drill="spending"><div class="kpi-title">Real Spending (Click for Graph)</div><div class="kpi-val amt-neg" id="kpiOut">$0</div><div class="kpi-sub" id="kpiOutSub"></div></div>
-      <div class="card kpi-card" data-drill="cashflow"><div class="kpi-title">Net Cash Flow (Click for Graph)</div><div class="kpi-val" id="kpiNet">$0</div><div class="kpi-sub" id="kpiNetSub">In minus Out</div></div>
-      <div class="card kpi-card" data-drill="worst"><div class="kpi-title">Worst Month (Click to Autopsy)</div><div class="kpi-val amt-neg" id="kpiWorst">&mdash;</div><div class="kpi-sub" id="kpiWorstSub"></div></div>
+      <div class="card kpi-card" data-drill="income"><div class="kpi-title"><span id="tIn">Pay in</span></div><div class="kpi-val amt-pos" id="kpiIn">$0</div><div class="kpi-sub" id="kpiInSub"></div></div>
+      <div class="card kpi-card" data-drill="spending"><div class="kpi-title"><span id="tOut">Spent from budget</span></div><div class="kpi-val amt-neg" id="kpiOut">$0</div><div class="kpi-sub" id="kpiOutSub"></div></div>
+      <div class="card kpi-card" data-drill="cashflow"><div class="kpi-title"><span id="tNet">Left over</span></div><div class="kpi-val" id="kpiNet">$0</div><div class="kpi-sub" id="kpiNetSub">In minus Out</div></div>
+      <div class="card kpi-card" data-drill="worst"><div class="kpi-title">Worst month</div><div class="kpi-val amt-neg" id="kpiWorst">&mdash;</div><div class="kpi-sub" id="kpiWorstSub"></div></div>
     </div>
 
     <div class="goal-strip">
@@ -397,16 +415,16 @@
 
     <div class="chart-grid">
       <div class="card">
-        <h3 style="margin:0 0 8px;font-size:0.92rem;">3-Line Trend + 30d Forecast (Click Month)</h3>
+        <h3 style="margin:0 0 8px;font-size:0.92rem;">Budget, spent and pay by month</h3>
         <div class="canvas-wrap"><canvas class="plot" id="trendChart" width="600" height="245"></canvas><div id="trendTooltip" class="chart-tooltip"></div></div>
         <div class="legend">
           <span><i class="dot" style="background:#38bdf8;"></i>Budget Cap</span>
           <span><i class="dot" style="background:#f43f5e;"></i>Spent</span>
-          <span><i class="dot" style="background:#22c55e;"></i>Income</span>
+          <span><i class="dot" style="background:#22c55e;"></i>Pay</span>
         </div>
       </div>
       <div class="card">
-        <h3 style="margin:0 0 8px;font-size:0.92rem;">Cumulative Net Cash Flow (Click Month)</h3>
+        <h3 style="margin:0 0 8px;font-size:0.92rem;">Running total left over</h3>
         <div class="canvas-wrap"><canvas class="plot" id="netChart" width="600" height="245"></canvas><div id="netTooltip" class="chart-tooltip"></div></div>
         <div class="legend">
           <span><i class="dot" style="background:#f59e0b;"></i>Cumulative Net</span>
@@ -416,26 +434,28 @@
     </div>
 
     <div class="card">
-      <h3 style="margin:0 0 8px;font-size:0.92rem;">Next-Month Action Plan <span style="font-weight:400;color:var(--muted);font-size:0.78rem;">last 12 full months &bull; tap a card for its chart</span></h3>
+      <h3 style="margin:0 0 8px;font-size:0.92rem;">Next-Month Action Plan <span style="font-weight:400;color:var(--muted);font-size:0.78rem;"><i id="planWin" style="font-style:normal;"></i> &bull; tap a card for its chart</span></h3>
+      <div id="planFore" class="kpi-sub" style="margin-bottom:8px;"></div>
       <div id="trimList" class="trim-list"></div>
     </div>
 
     <div class="chart-grid">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <h3 style="margin:0;font-size:0.92rem;">Active Month: Budget vs. Spent</h3>
+          <h3 style="margin:0;font-size:0.92rem;">Budget vs. spent <span class="kpi-sub">tap a category</span></h3>
           <select id="monthPickSelect" class="inline-inp"></select>
         </div>
         <div id="compBarsContainer"></div>
       </div>
       <div class="card">
-        <h3 style="margin:0 0 8px;font-size:0.92rem;">Monthly Breakdown (Click Row for Autopsy)</h3>
-        <div class="table-wrap" style="max-height:320px;">
-          <table><thead><tr><th>Month</th><th>In</th><th>Out</th><th>Tax</th><th>Net</th><th>Status</th></tr></thead><tbody id="monthTableBody"></tbody></table>
-        </div>
+        <h3 style="margin:0 0 8px;font-size:0.92rem;">Month by month <span class="kpi-sub">always whole months; tap one to see what happened</span></h3>
+        <div id="monthList"></div>
       </div>
     </div>
   </section>
+
+  <section id="extraTab" class="tab-panel"><div id="extraBody" style="display:grid;gap:14px;grid-template-columns:minmax(0,1fr);"></div></section>
+  <section id="tripsTab" class="tab-panel"><div id="tripsBody" style="display:grid;gap:14px;grid-template-columns:minmax(0,1fr);"></div></section>
 
   <!-- TAB 3: TRIAGE (Flashcard on Mobile, Staged List on Web) -->
   <section id="triageTab" class="tab-panel">
@@ -450,6 +470,7 @@
           <button type="button" id="rerunRulesBtn">Re-Run</button>
         </div>
       </div>
+      <div id="tripTriage"></div>
       <div id="triageList"></div>
     </div>
   </section>
@@ -479,12 +500,14 @@
           <button type="button" id="saveGoalsBtn" class="primary">Save</button>
         </div>
       </div>
-      <div class="table-wrap" style="max-height:500px;"><table><thead><tr><th>Category</th><th>Type</th><th>Monthly cap ($)</th></tr></thead><tbody id="goalsBody"></tbody></table></div>
+      <div id="goalSum" class="kpi-sub" style="margin-bottom:8px;"></div>
+      <div class="table-wrap" style="max-height:500px;"><table><thead><tr><th>Category</th><th>Monthly cap ($)</th><th>Paid from</th><th>Fixed</th></tr></thead><tbody id="goalsBody"></tbody></table></div>
     </div>
   </section>
 
   <!-- TAB 6: RULES -->
   <section id="rulesTab" class="tab-panel">
+    <div class="card"><h3>Family paybacks</h3><div class="kpi-sub" style="margin-bottom:8px;">Zelle or Venmo money from these people is filed as a payback, never as income. Use the full name from the bank description.</div><div id="peopleList" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;"></div><div style="display:flex;gap:8px;"><input type="text" id="ppName" placeholder="Name as the bank shows it" aria-label="Name" /><button type="button" class="primary" id="ppAdd">Add</button></div></div>
     <div class="card">
       <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
         <input type="text" id="newHookInput" placeholder="keyword hook" style="flex:1;min-width:160px;" />
@@ -502,6 +525,7 @@
   <!-- TAB 7: SETTINGS & BACKUP -->
   <section id="moreTab" class="tab-panel">
     <div class="more-grid">
+      <div class="card"><h3>Go to</h3><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;"><button type="button" data-go="ledgerTab">Ledger</button><button type="button" data-go="goalsTab">Goals</button><button type="button" data-go="rulesTab">Rules</button></div></div>
       <div class="card"><h3>Files</h3><div class="stack">
         <button type="button" class="primary" data-proxy="csvFileInput">Import CSV or backup</button>
         <button type="button" id="exportEncBtn">Export with password</button>
@@ -516,7 +540,6 @@
         <button type="button" id="saveSettingsBtn" class="primary">Save</button>
       </div>
       <div class="card"><h3>Tools</h3><div class="stack">
-        <button type="button" id="moreRulesBtn">Rules</button>
         <button type="button" data-proxy="rerunRulesBtn">Re-run rules</button>
         <button type="button" data-proxy="exportAiBtn">Export triage list for AI</button>
         <button type="button" data-proxy="importAiRulesBtn">Import AI rules</button>
@@ -529,12 +552,12 @@
 
 <!-- Mobile Bottom Navigation -->
 <nav class="bottom-nav">
-  <button type="button" class="bnav-btn active" data-tab="simTab"><span>&#x1F6D2;</span>Buy?</button>
+  <button type="button" class="bnav-btn active" data-tab="simTab"><span>&#x1F6D2;</span><b class="bnav-lbl">Buy?</b></button>
   <button type="button" class="bnav-btn" data-tab="triageTab"><span>&#x26A1;</span><b class="bnav-lbl">Triage <i id="bnavTriageCount" style="font-style:normal;">0</i></b></button>
-  <button type="button" class="bnav-btn" data-tab="dashTab"><span>&#x1F4CA;</span>Stats</button>
-  <button type="button" class="bnav-btn" data-tab="ledgerTab"><span>&#x1F4CB;</span>Ledger</button>
-  <button type="button" class="bnav-btn" data-tab="goalsTab"><span>&#x1F3AF;</span>Goals</button>
-  <button type="button" class="bnav-btn" data-tab="moreTab"><span>&#x2699;</span>More</button>
+  <button type="button" class="bnav-btn" data-tab="dashTab"><span>&#x1F4CA;</span><b class="bnav-lbl">Stats</b></button>
+  <button type="button" class="bnav-btn" data-tab="extraTab"><span>&#x1F4B0;</span><b class="bnav-lbl">Extra</b></button>
+  <button type="button" class="bnav-btn" data-tab="tripsTab"><span>&#x1F9F3;</span><b class="bnav-lbl">Trips</b></button>
+  <button type="button" class="bnav-btn" data-tab="moreTab"><span>&#x2699;</span><b class="bnav-lbl">More</b></button>
 </nav>
 
 <div class="modal-backdrop" id="modalBackdrop">
@@ -552,14 +575,15 @@
 (() => {
   // Generic starter setup. A household's own categories, rules and caps are stored with its data, never in this file.
   const DEFAULT_CFG = {
-    categories:["Tithe","Missions","Mortgage","Electric","Gas Utility","Water","Trash","Internet","Cellphone","Subscriptions","Groceries & Household","Gasoline","Eating Out","Tolls & Parking","Haircuts","Clothing","Childcare","Family Fun","Kid Education","Insurance","Medical","Auto","Home & Yard","Travel","Gifts","Zelle / Venmo","AMAZON","Tax","INCOME","Side Income","CREDIT CARD PAYMENT","TRANSFERS","Savings","One-Time","Unexpected Expenses"],
-    sinking:["Insurance","Medical","Auto","Home & Yard","Travel","Gifts","Kid Education","Clothing","Missions"],
+    categories:["Tithe","Missions","Mortgage","Electric","Gas Utility","Water","Trash","Internet","Cellphone","Subscriptions","Groceries & Household","Gasoline","Eating Out","Tolls & Parking","Haircuts","Clothing","Childcare","Family Fun","Kid Education","Insurance","Medical","Auto","Home & Yard","Travel / Vacation","Gifts","Zelle / Venmo","AMAZON","Tax","INCOME","Side Income","CREDIT CARD PAYMENT","TRANSFERS","Savings","One-Time","Unexpected Expenses"],
+    sinking:["Insurance","Medical","Auto","Home & Yard","Travel / Vacation","Gifts","Kid Education","Clothing","Missions"],
     nonSpend:["Savings","One-Time"], oneTime:["One-Time"], noNet:["Zelle / Venmo","Mortgage"],
     essential:["Mortgage","Electric","Gas Utility","Water","Trash","Internet","Cellphone","Groceries & Household","Gasoline","Insurance","Medical","Auto","Tolls & Parking","Kid Education"],
-    fixed:["Mortgage","Tithe","Missions","Electric","Gas Utility","Water","Trash","Internet","Cellphone"], side:"Side Income"
+    fixed:["Mortgage","Tithe","Missions","Electric","Gas Utility","Water","Trash","Internet","Cellphone","Subscriptions"], side:"Side Income"
   };
-  const REQUIRED = ["Tithe","Missions","Tax","INCOME","CREDIT CARD PAYMENT","TRANSFERS","Zelle / Venmo","Unexpected Expenses"];
-  let CFG, CATEGORIES, SINKING_MULT, NON_SPEND_CATS, NO_NET, ESSENTIAL, FIXED, ONE_TIME, SIDE;
+  const TRAVEL="Travel / Vacation";
+  const REQUIRED = ["Tithe","Missions","Tax","INCOME","CREDIT CARD PAYMENT","TRANSFERS","Zelle / Venmo",TRAVEL,"Unexpected Expenses"];
+  let CFG, CATEGORIES, SINKING_MULT, NON_SPEND_CATS, NO_NET, ESSENTIAL, FIXED, ONE_TIME, SIDE, RESERVE, EXTRA_CATS, SEASONAL;
   // cfg may be missing (backups from v2.6 and earlier): then categories come from the data itself.
   function applyConfig(cfg, seen=[]) {
     const list=k=>Array.isArray(cfg?.[k])?cfg[k].map(String):null, from=list("categories")||(seen.length?[...seen]:[...DEFAULT_CFG.categories]);
@@ -571,7 +595,9 @@
     NON_SPEND_CATS=new Set([...(list("nonSpend")||[...DEFAULT_CFG.nonSpend,...guess(/savings|one-time|closing/i)]),"INCOME",SIDE,"CREDIT CARD PAYMENT","TRANSFERS"]);
     NO_NET=new Set([...(list("noNet")||DEFAULT_CFG.noNet),"Unexpected Expenses"]);
     ESSENTIAL=new Set(list("essential")||[...DEFAULT_CFG.essential,...guess(/electric|gas\/|trash/i)]); FIXED=new Set(list("fixed")||[...DEFAULT_CFG.fixed,...guess(/electric|gas\/|trash/i)]);
-    CFG={categories:CATEGORIES,sinking:sink,oneTime:[...ONE_TIME],nonSpend:[...NON_SPEND_CATS],noNet:[...NO_NET],essential:[...ESSENTIAL],fixed:[...FIXED],side:SIDE};
+    RESERVE=new Set(list("reserve")||["Insurance","Kid Education"]); EXTRA_CATS=new Set(list("extraCats")||[TRAVEL,`${SIDE.replace(/ income$/i,"")} Expenses`].filter(c=>CATEGORIES.includes(c)));
+    SEASONAL=new Set(list("seasonal")||CATEGORIES.filter(c=>/electric|gas utility|gas\/|^water|insurance|kid education|christmas/i.test(c)));
+    CFG={reserve:[...RESERVE],extraCats:[...EXTRA_CATS],seasonal:[...SEASONAL],categories:CATEGORIES,sinking:sink,oneTime:[...ONE_TIME],nonSpend:[...NON_SPEND_CATS],noNet:[...NO_NET],essential:[...ESSENTIAL],fixed:[...FIXED],side:SIDE};
     return CFG;
   }
   applyConfig(null);
@@ -589,7 +615,7 @@
   const GENERIC_NO_RULE = /\b(check|deposit|zelle|venmo|withdrawal|atm|wire|transfer)\b/i;
 
   let db = null, flashIndex = 0;
-  let state = { transactions:[], rules:[], goals:{}, wishlist:[], parkingLot:[], restraintSaved:0, manualBalance:null, config:null, settings:{}, windfalls:{}, stamps:{}, schema:27 };
+  let state = { transactions:[], rules:[], goals:{}, wishlist:[], parkingLot:[], restraintSaved:0, manualBalance:null, config:null, settings:{}, windfalls:{}, stamps:{}, schema:28, trips:[], notes:{}, covers:{}, plans:[], people:[], extra:{} };
   let stagedMap = {}, lastModalText = "", latestSummary = {}, bankAnchor = { balance:null, date:null, pendingCount:0, source:"Not set" };
 
   const decodeEnt = v => String(v??"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&");
@@ -599,9 +625,9 @@
   const money = v => `$${Math.abs(v).toLocaleString(undefined,{maximumFractionDigits:0})}`;
   const cents = v => Math.round(v*100);
   // Positive = spending, negative = refund, 0 = not spending.
-  const spendOf = t => NON_SPEND_CATS.has(t.finalCategory) || t.finalCategory==="Tax" ? 0 : t.amount<0 ? -t.amount : NO_NET.has(t.finalCategory) ? 0 : -t.amount;
+  const spendOf = t => NON_SPEND_CATS.has(t.finalCategory) || t.finalCategory==="Tax" ? 0 : t.amount<0 ? -t.amount : NO_NET.has(t.finalCategory)&&!t.net ? 0 : -t.amount;
   let catMonth = {}, storageError = "", lastBackup = null;
-  function buildCatMonth(){ catMonth={}; state.transactions.forEach(t=>{const v=spendOf(t);if(!v)return;const c=catMonth[t.finalCategory]??={},m=t.date.slice(0,7);c[m]=(c[m]||0)+v;}); }
+  function buildCatMonth(){ catMonth={}; state.transactions.forEach(t=>{const v=spendOf(t);if(!v)return;const c=catMonth[t.finalCategory]??={},m=budgetMonth(t);c[m]=(c[m]||0)+v;}); }
   // Sinking categories carry unspent budget forward from January; others reset monthly.
   function poolFor(cat,m){ const cap=Number(state.goals[cat]||0); if(!SINKING_MULT[cat]||!cap)return cap; const y=m.slice(0,4); let prior=0; Object.entries(catMonth[cat]||{}).forEach(([k,v])=>{if(k.startsWith(y)&&k<m)prior+=v;}); return cap*Number(m.slice(5,7))-prior; }
 
@@ -666,7 +692,7 @@
   const dbSetMeta = (k,v) => { if(k!=="lastBackup"&&k!=="stamps"){(state.stamps??={})[k]=Date.now();} return dbWrite("meta",tx=>{tx.objectStore("meta").put({key:k,value:v});tx.objectStore("meta").put({key:"stamps",value:state.stamps||{}});}); };
   const dbPutTx = list => { const now=Date.now(); list.forEach(x=>x.u=now); return dbWrite("transactions",tx=>{const st=tx.objectStore("transactions");list.forEach(x=>st.put(x));}); };
   const dbClear = () => dbWrite(["transactions","meta"],tx=>{tx.objectStore("transactions").clear();tx.objectStore("meta").clear();});
-  const dbReplaceAll = () => dbWrite(["transactions","meta"],tx=>{const a=tx.objectStore("transactions"),b=tx.objectStore("meta");a.clear();b.clear();state.transactions.forEach(x=>a.put(x));["rules","goals","wishlist","parkingLot","restraintSaved","manualBalance","manualBalanceDate","config","settings","windfalls","stamps","schema"].forEach(k=>b.put({key:k,value:state[k]??null}));});
+  const dbReplaceAll = () => dbWrite(["transactions","meta"],tx=>{const a=tx.objectStore("transactions"),b=tx.objectStore("meta");a.clear();b.clear();state.transactions.forEach(x=>a.put(x));["rules","goals","wishlist","parkingLot","restraintSaved","manualBalance","manualBalanceDate","config","settings","windfalls","stamps","schema","trips","notes","covers","plans","people","extra"].forEach(k=>b.put({key:k,value:state[k]??null}));});
 
   const normText = v => decodeEnt(v).toLowerCase().replace(/[#*\d]+/g," ").replace(/\s+/g," ").trim();
   const sortRules = rules => [...rules].filter(r=>r.keyword).sort((a,b)=>b.keyword.length-a.keyword.length);
@@ -674,6 +700,7 @@
   // because triage suggests keywords from the cleaned text.
   function matchRule(tx, sorted) {
     const s = decodeEnt(tx.description).toLowerCase();
+    if (tx.amount > 0 && /\b(zelle|venmo)\b/.test(s) && (state.people||[]).some(p=>s.includes(p))) return {keyword:"family payback",category:PAYBACK,people:true};
     if (tx.amount > 0 && /\b(zelle|venmo)\b/i.test(s) && !/cashout/i.test(s)) return null;
     const n = normText(tx.description);
     for (const r of sorted) { const k=r.keyword.toLowerCase(); if (s.includes(k) || (!/[#*\d]/.test(k) && n.includes(k))) return r; }
@@ -684,20 +711,20 @@
   // Rows whose category would change if the rule list became `rules`; `only` limits to rows matched by those keywords.
   function ruleChanges(rules, only=null) {
     const sorted=sortRules(rules), out=[];
-    state.transactions.forEach(t=>{ if(t.manual)return; const r=matchRule(t,sorted); if(only&&(!r||!only.has(r.keyword)))return; const c=r?r.category:"Unexpected Expenses"; if(c!==t.finalCategory)out.push({t,c,hook:r?r.keyword:null}); });
+    state.transactions.forEach(t=>{ if(t.manual)return; const r=matchRule(t,sorted); if(only&&(!r||!only.has(r.keyword)))return; const c=r?r.category:"Unexpected Expenses"; if(c!==t.finalCategory)out.push({t,c,hook:r?r.keyword:null,net:!!r?.people}); });
     return out;
   }
   function describeChanges(ch) { const m={}; ch.forEach(x=>{const k=`${x.t.finalCategory} -> ${x.c}`;m[k]=(m[k]||0)+1;}); return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([k,v])=>`${v}x ${k}`).join("\n"); }
-  async function applyRuleChanges(rules, ch) { state.rules=rules; ch.forEach(x=>{x.t.finalCategory=x.c;x.t.ruleHook=x.hook;}); await dbSetMeta("rules",state.rules); if(ch.length)await dbPutTx(ch.map(x=>x.t)); }
+  async function applyRuleChanges(rules, ch) { state.rules=rules; ch.forEach(x=>{x.t.finalCategory=x.c;x.t.ruleHook=x.hook;if(x.net)x.t.net=true;}); await dbSetMeta("rules",state.rules); if(ch.length)await dbPutTx(ch.map(x=>x.t)); }
   // entries: [description, {category, hook, saveRule}]
   async function commitAssignments(entries) {
     const add=[]; entries.forEach(([,i])=>{if(i.saveRule&&i.hook.length>=3&&!add.some(r=>r.keyword===i.hook))add.push({keyword:i.hook,category:i.category});});
     const rules=withRules(add), descs=new Set(entries.map(e=>e[0])), ch=add.length?ruleChanges(rules,new Set(add.map(r=>r.keyword))):[];
-    const others=ch.filter(x=>!descs.has(x.t.description.trim()));
+    const others=ch.filter(x=>x.t.finalCategory!=="Unexpected Expenses"||!descs.has(x.t.description.trim()));
     if(others.length&&!confirm(`These rules also change ${others.length} other transaction(s):\n\n${describeChanges(others)}\n\nContinue?`))return false;
     await applyRuleChanges(rules,ch);
     const map=new Map(entries), sorted=sortRules(state.rules), touched=[];
-    state.transactions.forEach(t=>{const i=map.get(t.description.trim());if(!i||(t.manual&&t.finalCategory!=="Unexpected Expenses"))return;const r=matchRule(t,sorted);t.finalCategory=i.category;t.manual=!(r&&r.category===i.category);t.ruleHook=t.manual?null:r.keyword;touched.push(t);});
+    state.transactions.forEach(t=>{const i=map.get(t.description.trim());if(!i||t.finalCategory!=="Unexpected Expenses")return;const r=matchRule(t,sorted);t.finalCategory=i.category;t.manual=!(r&&r.category===i.category);t.ruleHook=t.manual?null:r.keyword;t.ack=false;t.net=t.amount>0&&t.amount<400&&i.category!=="Unexpected Expenses";touched.push(t);});
     await dbPutTx(touched); return true;
   }
 
@@ -717,22 +744,35 @@
   const cleanSettings = o => Object.fromEntries(["cushion","hold","savings"].filter(k=>o&&typeof o[k]==="number"&&isFinite(o[k])).map(k=>[k,o[k]]));
   // v2.7: tax refunds belong to Tax, not income.
   function migrate() {
-    if ((state.schema||0) >= 27) return [];
-    const re=/irs treas|taxrfd|tax ref\b/i, ch=[];
-    state.rules.forEach(r=>{if(r.category==="INCOME"&&re.test(r.keyword))r.category="Tax";});
-    state.transactions.forEach(t=>{if(!t.manual&&t.finalCategory==="INCOME"&&re.test(t.description)){t.finalCategory="Tax";ch.push(t);}});
-    state.schema=27; return ch;
+    if ((state.schema||0) >= 28) return [];
+    const old=(state.schema||0)<27, re=/irs treas|taxrfd|tax ref\b/i, ch=[];
+    if(old)state.rules.forEach(r=>{if(r.category==="INCOME"&&re.test(r.keyword))r.category="Tax";});
+    if(old)state.transactions.forEach(t=>{if(!t.manual&&t.finalCategory==="INCOME"&&re.test(t.description)){t.finalCategory="Tax";ch.push(t);}});
+    // v2.8: "Travel" becomes "Travel / Vacation" everywhere.
+    const fix=c=>c==="Travel"?TRAVEL:c; state.transactions.forEach(t=>{if(t.finalCategory==="Travel"){t.finalCategory=TRAVEL;if(!ch.includes(t))ch.push(t);}}); [state.rules,state.wishlist,state.parkingLot].forEach(l=>(l||[]).forEach(x=>x.category=fix(x.category)));
+    if("Travel" in state.goals){state.goals[TRAVEL]=state.goals.Travel;delete state.goals.Travel;} Object.keys(CFG).forEach(k=>{if(Array.isArray(CFG[k]))CFG[k]=[...new Set(CFG[k].map(fix))];}); if(CFG.categories.includes("Subscriptions")&&!CFG.fixed.includes("Subscriptions"))CFG.fixed.push("Subscriptions");
+    delete CFG.extraCats; delete CFG.reserve; delete CFG.seasonal; state.config=applyConfig(CFG); state.schema=28; return ch;
   }
   function fillCategorySelects() { const el=document.getElementById("simItemCat"),p=el.value; el.innerHTML=spendable().map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join(""); el.value=spendable().includes(p)?p:(spendable().includes("Home & Yard")?"Home & Yard":spendable()[0]); }
+
+  const safeId = v => typeof v==="string"&&/^[\w-]{1,40}$/.test(v)?v:null, isDay = v => /^\d{4}-\d{2}-\d{2}$/.test(v||"");
+  function cleanV28(d) {
+    const arr=v=>Array.isArray(v)?v:[], ent=v=>Object.entries(v&&typeof v==="object"?v:{});
+    return { trips:arr(d.trips).filter(t=>t&&safeId(t.id)&&isDay(t.start)&&isDay(t.end)).map(t=>({id:t.id,name:String(t.name||"Trip").slice(0,60),start:t.start,end:t.end,budget:Number(t.budget)||0,solo:!!t.solo})),
+      notes:Object.fromEntries(ent(d.notes).filter(([k,n])=>/^\d{4}-\d{2}(\||$)/.test(k)&&n?.text).map(([k,n])=>[k,{text:String(n.text).slice(0,200),kind:n.kind==="repeat"?"repeat":"one"}])),
+      covers:Object.fromEntries(ent(d.covers).filter(([k,v])=>/^\d{4}-\d{2}$/.test(k)&&Number(v)>0).map(([k,v])=>[k,Number(v)])), plans:arr(d.plans).filter(p=>p?.name&&Number(p.amount)>0).map(p=>({id:Number(p.id)||0,name:String(p.name).slice(0,60),amount:Number(p.amount)})),
+      people:arr(d.people).map(p=>String(p).toLowerCase().trim()).filter(p=>p.length>=4), extra:isDay(d.extra?.start)?{start:d.extra.start,opening:Number(d.extra.opening)||0}:{} };
+  }
 
   async function restoreBackup(d, name, logs) {
     if (state.transactions.length && !confirm(`Restore ${name}?\n\nThis REPLACES the ${state.transactions.length} transactions, rules and caps now in this browser with the backup's ${d.transactions.length}.`)) { logs.push(`[JSON] ${name}: restore cancelled.`); return; }
     if(!d.config)applyConfig(null,[...new Set([...d.transactions.map(t=>String(t?.finalCategory||"Unexpected Expenses")),...Object.keys(d.goals||{}),...(d.rules||[]).map(r=>String(r?.category||"")).filter(Boolean)])]); else applyConfig(d.config);
     const seen=new Set(); let bad=0; const txs=[];
     d.transactions.forEach(t=>{ const amt=Number(t?.amount); if(!t||!t.id||seen.has(String(t.id))||!/^\d{4}-\d{2}-\d{2}$/.test(t.date)||!isFinite(amt)){bad++;return;} seen.add(String(t.id));
-      txs.push({id:String(t.id),date:t.date,description:String(t.description||""),amount:amt,balance:typeof t.balance==="number"?t.balance:null,manual:!!t.manual,ruleHook:t.ruleHook||null,finalCategory:validCat(t.finalCategory),account:t.account||null,kind:t.kind||null,seq:t.seq??null,u:Number(t.u)||0,ack:!!t.ack}); });
+      txs.push({id:String(t.id),date:t.date,description:String(t.description||""),amount:amt,balance:typeof t.balance==="number"?t.balance:null,manual:!!t.manual,ruleHook:t.ruleHook||null,finalCategory:validCat(t.finalCategory),account:t.account||null,kind:t.kind||null,seq:t.seq??null,u:Number(t.u)||0,ack:!!t.ack,net:!!t.net,paid:PAID[t.paid]?t.paid:null,trip:safeId(t.trip),orig:t.orig?String(t.orig):null,om:!!t.om,tripNo:Array.isArray(t.tripNo)?t.tripNo.map(safeId).filter(Boolean):[]}); });
     const goals={}; Object.entries(d.goals||{}).forEach(([k,v])=>{if(CATEGORIES.includes(k))goals[k]=Number(v)||0;});
-    state={transactions:txs,rules:cleanRules(d.rules),goals,wishlist:cleanQueue(d.wishlist),parkingLot:cleanQueue(d.parkingLot),restraintSaved:Number(d.restraintSaved)||0,manualBalance:typeof d.manualBalance==="number"?d.manualBalance:null,manualBalanceDate:d.manualBalanceDate||null,config:CFG,settings:cleanSettings(d.settings),windfalls:d.windfalls&&typeof d.windfalls==="object"?d.windfalls:{},stamps:d.stamps&&typeof d.stamps==="object"?d.stamps:{},schema:Number(d.schema)||0};
+    state={transactions:txs,rules:cleanRules(d.rules),goals,wishlist:cleanQueue(d.wishlist),parkingLot:cleanQueue(d.parkingLot),restraintSaved:Number(d.restraintSaved)||0,manualBalance:typeof d.manualBalance==="number"?d.manualBalance:null,manualBalanceDate:d.manualBalanceDate||null,config:CFG,settings:cleanSettings(d.settings),windfalls:d.windfalls&&typeof d.windfalls==="object"?d.windfalls:{},stamps:d.stamps&&typeof d.stamps==="object"?d.stamps:{},schema:Number(d.schema)||0,...cleanV28(d)};
+    { const ids=new Set(state.trips.map(t=>t.id)); state.transactions.forEach(t=>{if(t.trip&&!ids.has(t.trip))t.trip=null;}); }
     if(!state.rules.length)state.rules=[...MASTER_RULES];
     migrate(); stagedMap={}; fillCategorySelects(); await dbReplaceAll();
     logs.push(`[JSON] ${name}: restored ${txs.length} rows exactly as saved${bad?`, skipped ${bad} invalid`:""}.`);
@@ -764,7 +804,7 @@
       const ex=byId.get(id), seq=rows.length-i;
       if(ex){ if(ex.balance!==bal||ex.account!==acct||ex.kind!==kind||ex.seq!==seq){ if(bal!==null)ex.balance=bal; ex.account=acct||ex.account||null; ex.kind=kind; ex.seq=seq; save.push(ex); filled++; } continue; }
       const tx={id,date,description:desc,amount:amt,balance:bal,manual:false,ruleHook:null,account:acct,kind,seq}, r=matchRule(tx,sorted);
-      tx.finalCategory=r?r.category:"Unexpected Expenses"; tx.ruleHook=r?r.keyword:null;
+      tx.finalCategory=r?r.category:"Unexpected Expenses"; tx.ruleHook=r?r.keyword:null; if(r?.people)tx.net=true;
       byId.set(id,tx); state.transactions.push(tx); save.push(tx); added++;
     }
     if(save.length)await dbPutTx(save);
@@ -781,7 +821,8 @@
         if(json){
           let d=JSON.parse(txt);
           if(d.encrypted){ const pw=await askPassword(`Open ${file.name}`,false); if(!pw){logs.push(`[JSON] ${file.name}: cancelled.`);continue;} try{d=JSON.parse(await decryptText(d,pw));}catch{logs.push(`[ERR] ${file.name}: wrong password or damaged file. Nothing was changed.`);continue;} }
-          if(Array.isArray(d.transactions))await restoreBackup(d,file.name,logs);
+          if(d.plan&&!d.transactions)await applyPlan(d,file.name,logs);
+          else if(Array.isArray(d.transactions))await restoreBackup(d,file.name,logs);
           else if(Array.isArray(d.rules)){const r=await mergeRules(d.rules);logs.push(r?`[RULES] ${file.name}: +${r.added} rules, ${r.changed} rows changed.`:`[RULES] ${file.name}: cancelled.`);}
           else logs.push(`[ERR] ${file.name}: not a ZorroBudget file`);
         } else await importCSV(file,txt,new Map(state.transactions.map(t=>[t.id,t])),logs);
@@ -846,8 +887,11 @@
       drop=Math.max(drop,start-(t.balance+add)); });
     // Normal monthly result: regular income less normal spending, no tax or one-offs.
     const six=new Set(full.slice(-6)); let norm=0; T.forEach(t=>{if(!six.has(t.date.slice(0,7))||oneOff.has(t.id))return;const c=t.finalCategory;if((c==="INCOME"||c===SIDE)&&t.amount>0)norm+=t.amount;else norm-=spendOf(t);});
-    INS={last,pay,bonuses,oneOff,full,cushionAuto,dropAuto:n>=4?Math.round(worst):null,normalNet:six.size?norm/six.size:null};
-    INS.cash=cashView(bank); INS.giving=givingView();
+    const fullAll=new Set([...new Set(T.map(t=>t.date.slice(0,7)))].filter(m=>m<lm||last.slice(8)>="24")), baseChecks=new Set(), spare=new Set(), seen={};
+    checks.forEach(t=>{const m=t.date.slice(0,7);seen[m]=(seen[m]||0)+1;(seen[m]<=2?baseChecks:spare).add(t.id);}); // two paychecks a month run the budget; a third is kept for big bills
+    const reliable=coverageGaps("0000","9999").reduce((m,g)=>g.first&&g.first>m?g.first:m,"");
+    INS={fullAll,baseChecks,spare,reliable,bonusIds:new Set(bonuses.map(t=>t.id)),base:baseWindow(full,last),last,pay,bonuses,oneOff,full,cushionAuto,dropAuto:n>=4?Math.round(worst):null,normalNet:six.size?norm/six.size:null};
+    INS.cash=cashView(bank); INS.giving=givingView(); if(last&&!state.extra?.start){const y=+last.slice(0,4);state.extra={start:last.slice(5,7)>="10"?`${y}-10-01`:`${y-1}-10-01`,opening:0};dbSetMeta("extra",state.extra);}
   }
   function cashView(bank) {
     if (bankAnchor.balance===null) return null;
@@ -865,26 +909,28 @@
     return {y,target:base*.1,tithe,missions};
   }
   function planItems() {
-    const F=INS.full; if(!F?.length)return [];
-    return spendable().filter(c=>!FIXED.has(c)&&Number(state.goals[c])>0).map(c=>{ const cap=Number(state.goals[c]),vals=F.map(m=>catMonth[c]?.[m]||0),total=vals.reduce((a,b)=>a+b,0),avg=total/F.length,l3=vals.slice(-3).reduce((a,b)=>a+b,0)/Math.min(3,F.length),p=vals.slice(-6,-3),p3=p.length===3?p.reduce((a,b)=>a+b,0)/3:null;
-      return {c,cap,vals,total,avg,l3,p3,lumpy:!!SINKING_MULT[c],over:avg-cap}; }).sort((a,b)=>b.over-a.over);
+    const F=(INS.base||[]).filter(m=>MODEL[m]); if(!F.length)return [];
+    return spendable().filter(c=>!FIXED.has(c)&&catSource(c)===BUDGET&&Number(state.goals[c])>0).map(c=>{ const cap=Number(state.goals[c]),vals=F.map(m=>MODEL[m].cats[c]||0),total=vals.reduce((a,b)=>a+b,0),avg=total/F.length,l3=vals.slice(-3).reduce((a,b)=>a+b,0)/Math.min(3,F.length),p=vals.slice(-6,-3),p3=p.length===3?p.reduce((a,b)=>a+b,0)/3:null;
+      return {c,cap,vals,total,avg,l3,p3,n:F.length,lumpy:!!SINKING_MULT[c],over:avg-cap}; }).sort((a,b)=>b.over-a.over);
   }
   const trendText = x => x.p3===null?"":x.l3>x.p3*1.1?`rising (${money(x.p3)} to ${money(x.l3)}/mo)`:x.l3<x.p3*.9?`falling (${money(x.p3)} to ${money(x.l3)}/mo)`:"steady";
-  function openPlan(cat) {
-    const x=planItems().find(i=>i.c===cat); if(!x)return; const F=INS.full, hi=x.vals.indexOf(Math.max(...x.vals)), proj=x.lumpy?x.avg:x.l3, set=new Set(F);
-    const tx=state.transactions.filter(t=>t.finalCategory===cat&&set.has(t.date.slice(0,7))), mer={}; tx.forEach(t=>{const k=normText(t.description).split(" ").slice(0,2).join(" ");(mer[k]??={v:0,n:0}).v+=spendOf(t);mer[k].n++;});
-    const row=(a,b,c="")=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
-    const rows=`<tbody>`+row("Spent, last "+F.length+" full months",money(x.total),`goal ${money(x.cap*F.length)}`)+row(x.over>0?"Over goal":"Under goal",money(x.over*F.length),`${money(x.over)}/mo`)+row("Highest month",F[hi],money(x.vals[hi]))+row("Trend",esc(trendText(x)),"last 3 vs prior 3")+row("Next month, projected",money(proj),x.lumpy?"12-month average":"3-month average")+
-      `<tr><th>Top places</th><th>Total</th><th>Times</th></tr>`+Object.entries(mer).sort((a,b)=>b[1].v-a[1].v).slice(0,6).map(([k,v])=>row(esc(k),minus(v.v),v.n)).join("")+`<tr><th>Largest purchases</th><th>Amount</th><th>Date</th></tr>`+tx.filter(t=>t.amount<0).sort((a,b)=>a.amount-b.amount).slice(0,5).map(t=>row(esc(t.description),money(t.amount),t.date.slice(2))).join("")+`</tbody>`;
-    openTwoColModal(cat, rows, F, [{name:"Actual (dotted = projected)",data:x.vals,color:"#f43f5e",forecast:[proj]},{name:"Monthly goal",data:F.map(()=>x.cap),color:"#38bdf8",dashed:true,forecast:[x.cap]}], `${cat}: ${money(x.total)} vs goal ${money(x.cap*F.length)}; highest ${F[hi]}`, hi);
-  }
-  function uncounted(startD,endD) { return state.transactions.filter(t=>t.date>=startD&&t.date<=endD&&t.amount>0&&!t.ack&&!NON_SPEND_CATS.has(t.finalCategory)&&t.finalCategory!=="Tax"&&NO_NET.has(t.finalCategory)).sort((a,b)=>b.date.localeCompare(a.date)); }
+  function uncounted(startD,endD) { return state.transactions.filter(t=>t.date>=startD&&t.date<=endD&&t.amount>0&&!t.ack&&!t.net&&!NON_SPEND_CATS.has(t.finalCategory)&&t.finalCategory!=="Tax"&&NO_NET.has(t.finalCategory)).sort((a,b)=>b.date.localeCompare(a.date)); }
   const maybeSide = t => t.amount>=400 && /\b(zelle|venmo)\b/i.test(t.description);
+  const PAYBACK = "Zelle / Venmo";
   function openDeposits(startD,endD) {
     const list=uncounted(startD,endD); if(!list.length){showModal("Deposits",["Nothing left to review in this date range."]);return;}
-    showModal("Review deposits", `<p style="margin:0 0 10px;color:var(--muted);">These are not counted as income or refunds. Nothing changes until you choose.</p>`+list.map((t,i)=>`<div class="dep-row" data-i="${i}"><div><strong>${money(t.amount)}</strong> &bull; ${t.date} ${maybeSide(t)?`<span class="pill pill-warn">${esc(SIDE)}?</span>`:""}<div class="kpi-sub">${esc(t.description)}</div></div><div class="dep-act"><button type="button" class="success" data-c="${esc(SIDE)}">${esc(SIDE)}</button><button type="button" data-c="INCOME">Other income</button><button type="button" data-c="Tax">Tax refund</button><button type="button" data-c="">Leave out</button></div></div>`).join(""));
+    const small=list.filter(t=>t.amount<400&&t.finalCategory===PAYBACK), opt=c=>`<option value="${esc(c)}">${esc(c)}</option>`, other=["INCOME",SIDE,"Tax",...CATEGORIES.filter(c=>NON_SPEND_CATS.has(c)&&c!=="INCOME"&&c!==SIDE)];
+    const picker=`<select class="inline-inp dep-cat" aria-label="Choose another category"><option value="">Other category...</option><optgroup label="Paid back: lowers spending in">${spendable().map(opt).join("")}</optgroup><optgroup label="Not a payback">${other.map(opt).join("")}</optgroup></select>`;
+    const actions=t=>`${maybeSide(t)?`<button type="button" class="success" data-c="${esc(SIDE)}">${esc(SIDE)}</button>`:""}<button type="button" class="${maybeSide(t)?"":"success"}" data-c="${PAYBACK}">Paid back (${PAYBACK})</button>${picker}<button type="button" data-c="">Leave out</button>`;
+    showModal("Review deposits", `<p style="margin:0 0 10px;color:var(--muted);">Paybacks lower your spending in the category you pick. They never count as income or toward tithe. Nothing changes until you choose.</p>${small.length>1?`<button type="button" class="primary" id="depAll" style="margin-bottom:10px;">File all ${small.length} under $400 as paid back (${money(small.reduce((a,t)=>a+t.amount,0))})</button>`:""}`+list.map((t,i)=>`<div class="dep-row" data-i="${i}"><div><strong>${money(t.amount)}</strong> &bull; ${t.date} ${maybeSide(t)?`<span class="pill pill-warn">${esc(SIDE)}?</span>`:""}<div class="kpi-sub">${esc(t.description)}</div></div><div class="dep-act"></div></div>`).join(""));
     onModalClose=()=>renderAll();
-    document.querySelectorAll("#modalContent .dep-act button").forEach(b=>b.addEventListener("click",async()=>{const el=b.closest(".dep-row"),t=list[Number(el.dataset.i)];if(b.dataset.c){t.finalCategory=b.dataset.c;t.manual=true;t.ruleHook=null;}else t.ack=true;await dbPutTx([t]);el.remove();if(!document.querySelector("#modalContent .dep-row"))closeModal();}));
+    const box=i=>document.querySelector(`#modalContent .dep-row[data-i="${i}"] .dep-act`), was=list.map(t=>({finalCategory:t.finalCategory,manual:t.manual,ruleHook:t.ruleHook,ack:!!t.ack,net:!!t.net})), done=new Set();
+    const syncAll=()=>{const b=document.getElementById("depAll");if(b)b.hidden=!small.some(t=>!done.has(list.indexOf(t)));};
+    const file=async(i,c)=>{const t=list[i];if(c){t.finalCategory=c;t.manual=true;t.ruleHook=null;t.net=spendable().includes(c);t.ack=false;}else t.ack=true;done.add(i);await dbPutTx([t]);show(i);syncAll();};
+    function show(i){const el=box(i),t=list[i];if(done.has(i)){el.innerHTML=`<span class="pill pill-green">${t.ack?"Left out":t.net?`Paid back: ${esc(t.finalCategory)}`:esc(t.finalCategory)}</span><button type="button">Undo</button>`;el.querySelector("button").addEventListener("click",async()=>{Object.assign(t,was[i]);done.delete(i);await dbPutTx([t]);show(i);syncAll();});return;}
+      el.innerHTML=actions(t);el.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>file(i,b.dataset.c)));el.querySelector("select").addEventListener("change",e=>{if(e.target.value)file(i,e.target.value);});}
+    list.forEach((_,i)=>show(i));
+    document.getElementById("depAll")?.addEventListener("click",async()=>{for(const t of small){const i=list.indexOf(t);if(!done.has(i))await file(i,PAYBACK);}});
   }
   const bigDeposit = t => givingBase(t)>=Math.max(2000,2.5*(INS.pay?.med||0)*(t.finalCategory==="INCOME"?1:0));
   function openWindfall(t) {
@@ -902,7 +948,7 @@
   function buyInsights(name,price,cat,after) {
     const out=[], c=INS.cash;
     if(c&&c.age>7)out.push(`Your bank data is ${c.age} days old. Import a new CSV before trusting this.`);
-    if(c&&price>c.safe){const short=price-c.safe,n=INS.normalNet;out.push(n>50?`At your normal pace you could cover it around ${niceDate(addDays(localDate(),short/n*30.4))}.`:`You are ${money(short)} short, and a normal month currently ends ${money(n||0)} in the red, so waiting will not cover it. It needs a cut elsewhere or a bonus.`);}
+    if(c&&price>c.safe){const short=price-c.safe,n=INS.normalNet;out.push(n>50?`At your normal pace you could cover it around ${niceDate(addDays(localDate(),short/n*30.4))}.`:`You are ${money(short)} short, and a normal month currently runs ${money(n||0)} over your pay, so waiting will not cover it. It needs a cut elsewhere or a bonus.`);}
     if(Number(state.goals[cat])>0&&after<0)out.push(`That is ${(Math.abs(after)/Number(state.goals[cat])).toFixed(1)} more month(s) of ${cat} budget. Pools reset in January.`);
     const x=planItems().find(i=>i.c!==cat&&!i.lumpy&&!ESSENTIAL.has(i.c)&&i.over>0); if(x)out.push(`It equals ${(price/(x.avg/4.33)).toFixed(1)} weeks of ${x.c} at your usual pace (${money(x.avg/4.33)}/week).`);
     const yr=INS.last?addDays(INS.last,-365):"", past=state.transactions.filter(t=>t.finalCategory===cat&&t.amount<0&&t.date>=yr); if(past.length>=3){const a=past.map(t=>-t.amount),big=a.filter(v=>v>=price).length;out.push(`Your typical ${cat} purchase is ${money(median(a))}. ${big?`${big} of ${a.length} in the last year cost this much or more.`:"This would be the largest in a year."}`);}
@@ -921,15 +967,16 @@
     const queuedInCat = state.wishlist.filter(w=>w.category===cat);
     const queuedSum = queuedInCat.reduce((s,w)=>s+Number(w.price||0),0);
     const after = annualPool - ytdSpent - queuedSum - price;
-    const cash = INS.cash, safeAfter = cash ? cash.safe - price : null, insEl=document.getElementById("verdictInsights");
+    const cash = INS.cash, safeAfter = cash ? cash.safe - price : null, insEl=document.getElementById("verdictInsights"), src=document.getElementById("simPay").value||catSource(cat), ex=extraView(), fromEx=src===EXTRA;
 
     const box=document.getElementById("verdictBox"), head=document.getElementById("verdictHeading"), badge=document.getElementById("verdictBadge"), sum=document.getElementById("verdictSummary"), checks=document.getElementById("verdictChecks"), coll=document.getElementById("verdictCollision");
     if (price <= 0) { box.className="verdict-box"; head.textContent="Enter item & price"; badge.className="pill"; badge.textContent="Ready"; sum.textContent="Checks your category budget and what is safe to spend before next payday."; checks.innerHTML=""; coll.textContent=""; insEl.innerHTML=""; return; }
 
     let status="green", label="CLEAR TO BUY", msg=`${name} ($${price.toFixed(0)}) fits in ${cat} with $${after.toFixed(0)} uncommitted.`;
-    if (annualPool > 0 && after < 0) { status="red"; label="OVER BUDGET"; msg=`Puts ${cat} $${Math.abs(after).toFixed(0)} over your ${yr} budget.`; }
+    if (fromEx && ex && price > ex.free) { status="red"; label="NOT ENOUGH EXTRA"; msg=`Extra has ${minus(ex.free)} free. This needs ${money(price-Math.max(0,ex.free))} more.`; }
+    else if (!fromEx && annualPool > 0 && after < 0) { status="red"; label="OVER BUDGET"; msg=`Puts ${cat} $${Math.abs(after).toFixed(0)} over your ${yr} budget.`; }
     else if (safeAfter !== null && safeAfter < 0) { status="red"; label="NOT YET"; msg=`${money(safeAfter)} more than is safe to spend before next payday.`; }
-    else if (annualPool <= 0) { status="amber"; label="NO BUDGET SET"; msg=`${cat} has no cap, so this can't be checked against a budget. Set one in Goals.`; }
+    else if (!fromEx && annualPool <= 0) { status="amber"; label="NO BUDGET SET"; msg=`${cat} has no cap, so this can't be checked against a budget. Set one in Goals.`; }
     else if (type === "want" && price >= 50) { status="amber"; label="PARK 48 HOURS"; msg=`Affordable ($${after.toFixed(0)} left), but it's a Want >= $50. Park it 48h first!`; }
 
     box.className=`verdict-box ${status}`; head.textContent=`${name} \u2014 $${price.toFixed(0)}`;
@@ -939,12 +986,13 @@
       <div class="check-item"><div class="check-lbl">Queued</div><div class="check-val" style="color:var(--amber);">$${queuedSum.toFixed(0)}</div><div class="kpi-sub">${queuedInCat.length} item(s)</div></div>
       <div class="check-item"><div class="check-lbl">Budget Left</div><div class="check-val ${after>=0?'amt-pos':'amt-neg'}">${minus(after)}</div><div class="kpi-sub">After buy</div></div>
       <div class="check-item"><div class="check-lbl">Safe After Buy</div><div class="check-val ${safeAfter===null||safeAfter>=0?'amt-pos':'amt-neg'}">${safeAfter===null?'&mdash;':minus(safeAfter)}</div><div class="kpi-sub">${cash?`of ${minus(cash.safe)} safe now`:"no bank data"}</div></div>`;
-    insEl.innerHTML=buyInsights(name,price,cat,after).map(x=>`<li>${esc(x)}</li>`).join("");
+    if(status==="green"&&fromEx)sum.textContent=`Extra has ${minus(ex?.free||0)} free. This leaves ${minus((ex?.free||0)-price)}.`;
+    insEl.innerHTML=[`Paid from: ${PAID[src]}.`,...buyInsights(name,price,cat,fromEx?0:after)].map(x=>`<li>${esc(x)}</li>`).join("");
     coll.textContent = queuedInCat.length ? `Queued in ${cat}: ${queuedInCat.map(q=>`${q.name} ($${q.price})`).join(", ")}` : "";
   }
 
   function renderSimulatorLists() {
-    computeBankAnchor(); buildInsights();
+    computeBankAnchor(); buildInsights(); buildModel(); { const b=INS.base.filter(m=>MODEL[m]&&m+"-01">=INS.reliable); INS.normalNet=b.length?b.reduce((a,m)=>a+MODEL[m].inc-MODEL[m].exp,0)/b.length:null; }
     const cv=INS.cash, se=document.getElementById("simSafe"); se.textContent=cv?minus(cv.safe):"\u2014"; se.className="kpi-val "+(cv&&cv.safe<0?"amt-neg":"amt-pos");
     document.getElementById("simSafeSub").textContent=cv?(cv.age>7?`Data is ${cv.age} days old`:cv.next?`until about ${niceDate(cv.next).replace(/, \d{4}$/,"")}`:"checking only"):"Import checking CSV";
     document.getElementById("simBankBal").textContent = bankAnchor.balance !== null ? `$${bankAnchor.balance.toLocaleString(undefined,{maximumFractionDigits:0})}` : "\u2014";
@@ -1004,22 +1052,205 @@
     setTimeout(() => drawChart("modalChart", "modalTip", labels, series, hi, "modal"), 30);
   }
 
+  // ---------- v2.8: budget life vs extra money ----------
+  const BUDGET="budget", EXTRA="extra", BILLS="bills", PAID={budget:"Monthly budget",extra:"Extra money",bills:"Big bills"};
+  const monthName = m => new Date(m+"-15T12:00:00").toLocaleDateString(undefined,{month:"short",year:"numeric"});
+  const nextMonth = m => { const y=+m.slice(0,4),n=+m.slice(5,7); return n===12?`${y+1}-01`:`${y}-${String(n+1).padStart(2,"0")}`; };
+  // A mortgage or utility payment on the 30th/31st belongs to the month it is due.
+  const budgetMonth = t => t.amount<0&&FIXED.has(t.finalCategory)&&!["Tithe","Missions"].includes(t.finalCategory)&&t.date.slice(8)>="30"?nextMonth(t.date.slice(0,7)):t.date.slice(0,7);
+  function paidFrom(t) {
+    if (PAID[t.paid]) return t.paid;
+    if (t.trip||t.finalCategory===TRAVEL||EXTRA_CATS.has(t.finalCategory)) return EXTRA;
+    if (RESERVE.has(t.finalCategory)) return BILLS;
+    if ((t.finalCategory==="Tithe"||t.finalCategory==="Missions")&&INS.oneOff?.has(t.id)) return EXTRA;
+    return BUDGET;
+  }
+  const isPay = t => INS.baseChecks?.has(t.id), isSpare = t => INS.spare?.has(t.id);
+  const extraIn = t => t.amount>0&&!isPay(t)&&!isSpare(t)&&(t.finalCategory==="INCOME"||t.finalCategory===SIDE||t.finalCategory==="Tax")?t.amount:0;
+  const extraOut = t => t.finalCategory==="Tax"&&t.amount<0?-t.amount:paidFrom(t)!==EXTRA?0:(spendOf(t)||(t.paid===EXTRA&&t.amount<0?-t.amount:0));
+  const catSource = c => c===TRAVEL||EXTRA_CATS.has(c)?EXTRA:RESERVE.has(c)?BILLS:BUDGET;
+  const monthlyBudget = () => spendable().filter(c=>catSource(c)===BUDGET).reduce((a,c)=>a+(Number(state.goals[c])||0),0);
+  let MODEL={}, TYP={};
+  function buildModel() {
+    MODEL={}; const M=m=>MODEL[m]??={inc:0,exp:0,cats:{},extraIn:0,extraOut:0,bills:0,spare:0,allIn:0,allOut:0,tax:0};
+    state.transactions.forEach(t=>{ const d=M(t.date.slice(0,7)),c=t.finalCategory;
+      if(isPay(t))d.inc+=t.amount; if(isSpare(t))d.spare+=t.amount; d.extraIn+=extraIn(t); d.extraOut+=extraOut(t);
+      if(c==="Tax"){d.tax+=t.amount;return;} if(t.amount>0&&(c==="INCOME"||c===SIDE)){d.allIn+=t.amount;return;}
+      const v=spendOf(t); if(!v)return; const e=M(budgetMonth(t)),p=paidFrom(t); e.allOut+=v; if(p===BILLS)e.bills+=v; if(p===BUDGET){e.exp+=v;e.cats[c]=(e.cats[c]||0)+v;} });
+    const ok=ratedMonths(); TYP={}; [...new Set(ok.flatMap(m=>Object.keys(MODEL[m].cats)))].forEach(c=>TYP[c]=median(ok.map(m=>MODEL[m].cats[c]||0)));
+  }
+  const ratedMonths = () => (INS.full||[]).filter(m=>MODEL[m]&&m+"-01">=(INS.reliable||""));
+  function rate(m) {
+    const d=MODEL[m]; if(!d)return null; if(m+"-01"<(INS.reliable||""))return {k:"part",label:"Card data missing",cls:""}; if(!INS.fullAll?.has(m))return {k:"now",label:"So far",cls:""}; if(!d.inc)return {k:"part",label:"No pay data",cls:""};
+    const b=monthlyBudget(); if(d.exp>d.inc)return {k:"bad",label:"Bad",cls:"pill-red"}; if(!b)return {k:"ok",label:"OK",cls:"pill-green"};
+    if(d.exp<=b)return {k:"good",label:"Good",cls:"pill-green"}; if(d.exp<=b+d.inc*.1)return {k:"ok",label:"OK",cls:""}; return {k:"tight",label:"Tight",cls:"pill-warn"};
+  }
+  const vsTypical = m => { const d=MODEL[m]; return [...new Set([...Object.keys(TYP),...Object.keys(d.cats)])].map(c=>({c,v:d.cats[c]||0,typ:TYP[c]||0,diff:(d.cats[c]||0)-(TYP[c]||0)})).sort((a,b)=>Math.abs(b.diff)-Math.abs(a.diff)); };
+  function reason(m) {
+    const r=rate(m); if(!r||r.k==="part")return r?.label==="Card data missing"?"Not rated: a card's history is missing.":""; const x=vsTypical(m), up=x.filter(i=>i.diff>=75).sort((a,b)=>b.diff-a.diff).slice(0,2), gone=x.find(i=>FIXED.has(i.c)&&i.typ>500&&i.v<i.typ*.2), out=[];
+    if(up.length)out.push(up.map(i=>`${i.c} +${money(i.diff)}`).join(", ")+" vs typical"); if(gone&&r.k!=="now")out.push(`no ${gone.c} payment recorded`); const n=noteOf(m); if(n)out.push(`Note: ${n.text}`); const cv=Number(state.covers?.[m]||0); if(cv)out.push(`covered with ${money(cv)} from Extra`);
+    return out.join(". ")||"Close to a typical month.";
+  }
+  // notes: "2026-06" or "2026-06|Category" -> {text, kind:"one"|"repeat"}
+  const noteOf = (m,c) => state.notes?.[c?`${m}|${c}`:m];
+  const saveNote = async (m,c,text,kind) => { const k=c?`${m}|${c}`:m; state.notes??={}; if(text.trim())state.notes[k]={text:text.trim().slice(0,200),kind}; else delete state.notes[k]; await dbSetMeta("notes",state.notes); };
+  const noteForm = (n,months) => `<div class="stack note-form"><strong>Note</strong>${months?`<select class="nf-m" aria-label="Month">${months.map(m=>`<option value="${m}">${monthName(m)}</option>`).join("")}</select>`:""}<input type="text" class="nf-t" maxlength="200" placeholder="e.g. 10 guests for a week" value="${esc(n?.text||"")}" aria-label="Note" /><div style="display:flex;gap:8px;"><select class="nf-k" aria-label="Kind"><option value="one">One-time: leave out of forecasts</option><option value="repeat" ${n?.kind==="repeat"?"selected":""}>Repeats: plan for it next year</option></select><button type="button" class="primary nf-s">Save</button></div></div>`;
+  // Averages use the new year only from March; January and February lean on Oct-Dec.
+  function baseWindow(full,last) { if(!last)return []; const y=last.slice(0,4), mo=+last.slice(5,7), cur=full.filter(m=>m.startsWith(y)), q4=full.filter(m=>[10,11,12].some(n=>m===`${+y-1}-${n}`)); const w=mo<=2?[...q4,...cur]:cur; return w.length?w:full.slice(-3); }
+  const seasonalValue = (c,m) => { const k=`${+m.slice(0,4)-1}${m.slice(4)}`; return k+"-01">=(INS.reliable||"")&&INS.fullAll?.has(k)?(catMonth[c]?.[k]||0):null; };
+  // Forecast one category: seasonal bills copy the same month last year, the rest use recent months without one-time spikes.
+  function forecast(c,m) {
+    const s=SEASONAL.has(c)?seasonalValue(c,m):null; if(s!==null)return s;
+    const w=INS.base||[], raw=w.map(k=>MODEL[k]?.cats[c]??catMonth[c]?.[k]??0), med=median(raw), v=raw.map((x,i)=>noteOf(w[i],c)?.kind==="one"?Math.min(x,med):x); if(!v.length)return 0;
+    if(FIXED.has(c))return v.at(-1)||median(v); const r=v.slice(-3); return SINKING_MULT[c]?v.reduce((a,b)=>a+b,0)/v.length:r.reduce((a,b)=>a+b,0)/r.length;
+  }
+  function forecastMonth(m) { return spendable().filter(c=>catSource(c)===BUDGET).reduce((a,c)=>a+Math.max(0,forecast(c,m)),0); }
+
+  // Small responsive SVG chart: grouped bars plus an optional line.
+  function svgChart({labels,bars=[],line=null,goal=null,hi=-1,h=230,aria="Chart"}) {
+    const W=isMobileMode()?360:660,L=46,R=8,T=14,B=26,n=labels.length; if(!n)return `<p class="kpi-sub">No data in this period.</p>`;
+    const all=[0,...bars.flatMap(b=>b.data),...(line?line.data.filter(v=>v!==null):[]),...(goal?[goal]:[])], mx=Math.max(50,...all), mn=Math.min(0,...all), y=v=>T+(1-(v-mn)/(mx-mn))*(h-T-B), step=(W-L-R)/n, bw=Math.min(26,step*.76/Math.max(1,bars.length)), ax=v=>Math.abs(v)>=1000?`${v<0?"-":""}$${(Math.abs(v)/1000).toFixed(1)}k`:`${v<0?"-":""}$${Math.round(Math.abs(v))}`, every=Math.ceil(n/(isMobileMode()?6:12)); let s="";
+    [mx,mx/2,0,...(mn<-mx*.08?[mn]:[])].forEach(v=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#24324a"/><text x="${L-5}" y="${y(v)+4}" text-anchor="end">${ax(v)}</text>`);
+    labels.forEach((l,i)=>{const cx=L+step*(i+.5);s+=`<g class="sv" data-i="${i}"><title>${esc(l)}${bars.map(b=>`\n${esc(b.name)}: ${minus(b.data[i])}`).join("")}${line&&line.data[i]!==null?`\n${esc(line.name)}: ${minus(line.data[i])}`:""}</title><rect x="${cx-step/2}" y="${T}" width="${step}" height="${h-T-B}" fill="transparent"/>`;bars.forEach((b,k)=>{const v=b.data[i],x=cx-bw*bars.length/2+k*bw,a=y(Math.max(0,v)),z=y(Math.min(0,v));s+=`<rect x="${x+.5}" y="${a}" width="${bw-1}" height="${Math.max(v?1:0,z-a)}" rx="2" fill="${b.color}" ${i===hi?'stroke="#fff"':""}/>`;});s+=`</g>`;if(i%every===0)s+=`<text x="${cx}" y="${h-8}" text-anchor="middle">${esc(l)}</text>`;});
+    if(goal)s+=`<line x1="${L}" x2="${W-R}" y1="${y(goal)}" y2="${y(goal)}" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 5"/>`;
+    if(line){const p=line.data.map((v,i)=>v===null?null:`${L+step*(i+.5)},${y(v)}`).filter(Boolean);s+=`<polyline points="${p.join(" ")}" fill="none" stroke="${line.color}" stroke-width="2.4"/>`+p.map(q=>{const [a,b]=q.split(",");return `<circle cx="${a}" cy="${b}" r="3" fill="${line.color}"/>`;}).join("");}
+    return `<svg class="svgc" viewBox="0 0 ${W} ${h}" role="img" aria-label="${esc(aria)}">${s}</svg><div class="legend">${[...bars,...(line?[line]:[])].map(b=>`<span><i class="dot" style="background:${b.color}"></i>${esc(b.name)}</span>`).join("")}${goal?`<span><i class="dot" style="background:#38bdf8"></i>Goal</span>`:""}</div>`;
+  }
+  const hbars = (rows,max,cls="") => rows.map(r=>`<button type="button" class="hb ${cls}" ${r.c?`data-c="${esc(r.c)}"`:""}><span>${esc(r.name)}</span><span class="bar-track"><span class="bar-fill" style="display:block;width:${Math.max(1,Math.min(100,Math.abs(r.v)/max*100))}%;background:${r.color||"var(--cyan)"}"></span></span><span>${r.txt||money(r.v)}</span></button>`).join("");
+
+  // ---------- category analysis by period ----------
+  const PERIODS=["YTD","12M","90D","60D","30D"];
+  const perBtns = per => `<div class="date-group per">${PERIODS.map(p=>`<button type="button" data-per="${p}" class="${p===per?"preset-active":""}">${p}</button>`).join("")}</div>`;
+  function periodInfo(per) {
+    const end=INS.last||localDate(); if(per==="YTD"||per==="12M"){const lm=end.slice(0,7),months=per==="YTD"?Array.from({length:+lm.slice(5)},(_,i)=>`${lm.slice(0,4)}-${String(i+1).padStart(2,"0")}`):[...(INS.full||[])]; const st=(months[0]||lm)+"-01",e=per==="YTD"?end:addDays(nextMonth(months.at(-1)||lm)+"-01",-1),n=months.length; const pm=[];let k=months[0]||lm;for(let i=0;i<n;i++){const y=+k.slice(0,4),q=+k.slice(5);k=q===1?`${y-1}-12`:`${y}-${String(q-1).padStart(2,"0")}`;pm.unshift(k);} return {start:st,end:e,units:n,buckets:months.map(m=>({label:monthName(m).replace(/ \d{4}$/,` ${m.slice(2,4)}`),a:m+"-01",b:addDays(nextMonth(m)+"-01",-1),m})),goalPer:1,pStart:(pm[0]||lm)+"-01",pEnd:addDays(st,-1)};}
+    const n=parseInt(per),size=n===30?5:10,st=addDays(end,-(n-1)),b=[];for(let i=0;i<n;i+=size){const a=addDays(st,i);b.push({label:a.slice(5).replace("-","/"),a,b:addDays(a,size-1),m:a.slice(0,7)});} return {start:st,end,units:n/30.44,buckets:b,goalPer:size/30.44,pStart:addDays(st,-n),pEnd:addDays(st,-1)};
+  }
+  function openAnalysis(cat,per="12M") {
+    const p=periodInfo(per), cap=Number(state.goals[cat]||0), within=(a,b)=>state.transactions.filter(t=>t.finalCategory===cat&&t.date>=a&&t.date<=b), sum=l=>l.reduce((a,t)=>a+spendOf(t),0);
+    const tx=within(p.start,p.end), total=sum(tx), first=state.transactions.reduce((m,t)=>t.date<m?t.date:m,"9999"), comparable=p.pStart>=(INS.reliable||"")&&p.pStart>=first, prev=sum(within(p.pStart,p.pEnd)), vals=p.buckets.map(b=>sum(tx.filter(t=>t.date>=b.a&&t.date<=b.b))), hi=vals.indexOf(Math.max(...vals)), goal=cap*p.units;
+    const y=(INS.last||localDate()).slice(0,4), ySpent=Object.entries(catMonth[cat]||{}).filter(([m])=>m.startsWith(y)).reduce((a,[,v])=>a+v,0), nm=nextMonth((INS.last||localDate()).slice(0,7)), fc=forecast(cat,nm), mer={}; tx.forEach(t=>{const k=normText(t.description).split(" ").slice(0,2).join(" ");(mer[k]??={v:0,n:0}).v+=spendOf(t);mer[k].n++;});
+    const row=(a,b,c="")=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`, notes=Object.entries(state.notes||{}).filter(([k])=>k.endsWith("|"+cat)).sort(), ones=notes.filter(([k,n])=>n.kind==="one"&&(INS.full||[]).includes(k.slice(0,7))).length, nmLabel=monthName(nm);
+    showModal(cat, `${perBtns(per)}<div class="modal-split" style="margin-top:10px;"><div>${svgChart({labels:p.buckets.map(b=>b.label),bars:[{name:"Spent",color:"#f43f5e",data:vals}],goal:cap?cap*p.goalPer:null,hi,aria:`${cat} spending`})}<div class="kpi-sub">${p.goalPer===1?"One bar per month.":`One bar per ${p.goalPer<.2?5:10} days.`} Tallest: ${esc(p.buckets[hi]?.label||"")}, ${money(vals[hi]||0)}.</div>${ones>=4?`<p class="amt-neg" style="font-size:0.84rem;">${ones} of the last 12 months are marked one-time here. That may be your real spending, not exceptions.</p>`:""}${notes.length?`<ul class="insights">${notes.map(([k,n])=>`<li>${monthName(k.slice(0,7))}: ${esc(n.text)} <span class="kpi-sub">(${n.kind==="one"?"one-time":"repeats"})</span></li>`).join("")}</ul>`:""}<div style="margin-top:10px;">${noteForm(null,[...(INS.full||[])].reverse())}</div></div>
+      <div class="table-wrap" style="max-height:440px;"><table><tbody>${row("Spent",minus(total),`${niceDate(p.start)} to ${niceDate(p.end)}`)}${cap?row(total>goal?"Over goal":"Under goal",`<span class="${total>goal?"amt-neg":"amt-pos"}">${money(total-goal)}</span>`,`goal ${money(goal)}`):row("Goal","none set","")}${row("Period before",comparable?minus(prev):"&mdash;",comparable?(Math.abs(total-prev)<1?"same":`${total>prev?"up":"down"} ${money(total-prev)}`):"not comparable: data missing")}${SINKING_MULT[cat]&&cap?row(`${y} so far`,minus(ySpent),`yearly goal ${money(cap*12)}`):""}${row(`Forecast for ${nmLabel}`,money(Math.max(0,fc)),SEASONAL.has(cat)&&seasonalValue(cat,nm)!==null?"same month last year":(INS.base||[]).length<3?"early estimate":"recent months")}${row("Usually paid from",PAID[catSource(cat)],"")}
+      <tr><th>Top places</th><th>Total</th><th>Times</th></tr>${Object.entries(mer).sort((a,b)=>b[1].v-a[1].v).slice(0,6).map(([k,v])=>row(esc(k),minus(v.v),v.n)).join("")}<tr><th>Largest</th><th>Amount</th><th>Date</th></tr>${tx.filter(t=>t.amount<0).sort((a,b)=>a.amount-b.amount).slice(0,6).map(t=>row(`<button type="button" class="lnk" data-id="${escRaw(t.id)}">${esc(t.description)}</button>`,money(t.amount),t.date.slice(2))).join("")}</tbody></table></div></div>`, `${cat}, ${per}: ${money(total)}${cap?` vs goal ${money(goal)}`:""}`);
+    const box=document.getElementById("modalContent"); box.querySelectorAll("[data-per]").forEach(b=>b.addEventListener("click",()=>openAnalysis(cat,b.dataset.per))); box.querySelectorAll(".lnk").forEach(b=>b.addEventListener("click",()=>openTx(b.dataset.id)));
+    const f=box.querySelector(".note-form"), ms=f.querySelector(".nf-m"), load=()=>{const n=noteOf(ms.value,cat);f.querySelector(".nf-t").value=n?decodeEnt(n.text):"";f.querySelector(".nf-k").value=n?.kind||"one";}; if(p.buckets[hi]&&[...ms.options].some(o=>o.value===p.buckets[hi].m))ms.value=p.buckets[hi].m; load(); ms.addEventListener("change",load); f.querySelector(".nf-s").addEventListener("click",async()=>{await saveNote(ms.value,cat,f.querySelector(".nf-t").value,f.querySelector(".nf-k").value);renderAll();openAnalysis(cat,per);});
+  }
+  const openPlan = cat => openAnalysis(cat);
+
+  // ---------- what happened in a month ----------
   function openMonthAutopsy(m) {
-    if(!m)return;
-    const mTx=state.transactions.filter(t=>t.date.startsWith(m)&&spendOf(t));
-    const map={}; mTx.forEach(t=>map[t.finalCategory]=(map[t.finalCategory]||0)+spendOf(t));
-    const rows=`<thead><tr><th>Category</th><th>Net spent</th><th>Available</th><th>Var</th></tr></thead><tbody>`+Object.entries(map).sort((a,b)=>b[1]-a[1]).map(([c,v])=>{const has=Number(state.goals[c]||0)>0,cap=poolFor(c,m);return `<tr><td>${esc(c)}</td><td>$${v.toFixed(0)}</td><td>${has?(cap<0?'-':'')+money(cap):'&mdash;'}</td><td class="${has&&v>cap?'amt-neg':'amt-pos'}">${has?(v>cap?'+$'+(v-cap).toFixed(0):'-$'+(cap-v).toFixed(0)):'&mdash;'}</td></tr>`;}).join("")+`</tbody>`;
-    openTwoColModal(`Autopsy: ${m}`, rows, latestSummary.months || [], [
-      {name:"Budget",data:latestSummary.capArr || [],color:"#38bdf8",dashed:true},
-      {name:"Spent",data:latestSummary.expArr || [],color:"#f43f5e"},
-      {name:"Income",data:latestSummary.incArr || [],color:"#22c55e"}
-    ], `Autopsy ${m}`);
+    if(!m||!MODEL[m])return; const d=MODEL[m], r=rate(m), left=d.inc-d.exp, x=vsTypical(m).filter(i=>Math.abs(i.diff)>=25).slice(0,9), mx=Math.max(1,...x.map(i=>Math.abs(i.diff))), big=state.transactions.filter(t=>budgetMonth(t)===m&&spendOf(t)>0).sort((a,b)=>a.amount-b.amount).slice(0,7), cv=Number(state.covers?.[m]||0), ex=extraView();
+    const trips=(state.trips||[]).filter(t=>t.start.slice(0,7)<=m&&t.end.slice(0,7)>=m), last=noteOf(`${+m.slice(0,4)-1}${m.slice(4)}`);
+    showModal(`What happened in ${monthName(m)}?`, `<div class="kpi-grid"><div class="card"><div class="kpi-title">Pay in</div><div class="kpi-val amt-pos">${money(d.inc)}</div></div><div class="card"><div class="kpi-title">Spent from budget</div><div class="kpi-val amt-neg">${money(d.exp)}</div><div class="kpi-sub">budget ${money(monthlyBudget())}</div></div><div class="card"><div class="kpi-title">${left>=0?"Left over":"Short"}</div><div class="kpi-val ${left>=0?"amt-pos":"amt-neg"}">${money(left)}</div><div class="kpi-sub"><span class="pill ${r.cls}">${r.label}</span>${cv?` covered with ${money(cv)} from Extra`:""}</div></div><div class="card"><div class="kpi-title">Outside the budget</div><div class="kpi-sub">Extra in ${money(d.extraIn)}, out ${money(d.extraOut)}</div><div class="kpi-sub">Big bills ${money(d.bills)}</div>${d.spare?`<div class="kpi-sub">Third paycheck ${money(d.spare)}</div>`:""}</div></div>
+      <div class="modal-split" style="margin-top:12px;"><div><strong>Compared with a typical month</strong><div class="kpi-sub" style="margin-bottom:6px;">Red is more than usual, green is less. Tap one to analyze it.</div>${x.length?x.map(i=>`<button type="button" class="dv" data-c="${esc(i.c)}"><span>${esc(i.c)}</span><span class="dv-t"><i style="${i.diff>0?`left:50%;background:var(--red)`:`right:50%;background:var(--green)`};width:${Math.abs(i.diff)/mx*50}%"></i></span><span class="${i.diff>0?"amt-neg":"amt-pos"}">${i.diff>0?"+":"-"}${money(i.diff)}</span></button>`).join(""):`<p class="kpi-sub">Nothing stood out.</p>`}</div>
+      <div><strong>Largest charges</strong><div class="table-wrap" style="margin-top:6px;"><table><tbody>${big.map(t=>`<tr><td><button type="button" class="lnk" data-id="${escRaw(t.id)}">${esc(t.description)}</button><div class="kpi-sub">${esc(t.finalCategory)} &bull; ${PAID[paidFrom(t)]}</div></td><td>${money(t.amount)}</td></tr>`).join("")}</tbody></table></div>${trips.length?`<p class="kpi-sub">Trips: ${trips.map(t=>esc(t.name)).join(", ")}</p>`:""}${last?`<p class="kpi-sub">Note from a year earlier: ${esc(last.text)}</p>`:""}</div></div>
+      <div style="margin-top:12px;">${noteForm(noteOf(m))}</div>${left<0&&INS.fullAll?.has(m)&&m+"-01">=state.extra.start&&ex?`<div class="stack" style="margin-top:12px;"><strong>Cover the shortfall from Extra</strong><div class="kpi-sub">Extra has ${minus(ex.free)} free. The month keeps its rating.</div><div style="display:flex;gap:8px;"><input type="number" id="cvAmt" min="0" inputmode="decimal" aria-label="Amount" value="${cv||Math.max(0,Math.round(Math.min(-left,ex.free)))}" /><button type="button" id="cvSave" class="warn">Save</button></div><div id="cvErr" class="amt-neg"></div></div>`:""}`, `${monthName(m)}: ${left>=0?"left over":"short"} ${money(left)}`);
+    const box=document.getElementById("modalContent"); box.querySelectorAll(".dv").forEach(b=>b.addEventListener("click",()=>openAnalysis(b.dataset.c))); box.querySelectorAll(".lnk").forEach(b=>b.addEventListener("click",()=>openTx(b.dataset.id)));
+    box.querySelector(".nf-s").addEventListener("click",async()=>{await saveNote(m,null,box.querySelector(".nf-t").value,box.querySelector(".nf-k").value);renderAll();openMonthAutopsy(m);});
+    document.getElementById("cvSave")?.addEventListener("click",async()=>{const v=Math.max(0,Number(document.getElementById("cvAmt").value)||0); if(v>ex.free+cv+.5)return document.getElementById("cvErr").textContent="Extra cannot go below zero."; state.covers??={}; if(v)state.covers[m]=v;else delete state.covers[m]; await dbSetMeta("covers",state.covers);renderAll();openMonthAutopsy(m);});
+  }
+  function renderMonths(months) {
+    const el=document.getElementById("monthList"), full=months.filter(m=>rate(m)&&!["now","part"].includes(rate(m).k)), worst=full.length?full.reduce((a,m)=>MODEL[m].inc-MODEL[m].exp<MODEL[a].inc-MODEL[a].exp?m:a,full[0]):null, mx=Math.max(1,...months.flatMap(m=>[MODEL[m].inc,MODEL[m].exp]));
+    const bar=(v,c)=>`<span class="bar-track" style="height:8px;"><span class="bar-fill" style="display:block;width:${Math.max(0,v/mx*100)}%;background:${c}"></span></span>`, line=(title,inc,exp,right,sub,m)=>`<${m?`button type="button" data-m="${m}"`:"div"} class="mrow"><span class="mr-h"><b>${title}</b>${right}</span><span class="mr-b"><span>In</span>${bar(inc,"var(--green)")}<span>${money(inc)}</span><span>Spent</span>${bar(exp,"var(--red)")}<span>${money(exp)}</span></span><span class="mr-r"><b class="${inc-exp>=0?"amt-pos":"amt-neg"}">${inc-exp>=0?"Left over":"Short"} ${money(inc-exp)}</b> ${sub}</span></${m?"button":"div"}>`;
+    const typI=median(ratedMonths().map(m=>MODEL[m].inc)), typE=median(ratedMonths().map(m=>MODEL[m].exp));
+    el.innerHTML=(ratedMonths().length?line("Typical month",typI,typE,"","The middle of your full months."):"")+[...months].reverse().map(m=>{const r=rate(m);return line(monthName(m),MODEL[m].inc,MODEL[m].exp,`<span class="pill ${r.cls}">${m===worst&&r.k==="bad"?"Worst":r.label}</span>`,esc(reason(m)),m);}).join("");
+    el.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>openMonthAutopsy(b.dataset.m))); return worst;
+  }
+
+  // ---------- extra money ----------
+  function extraView() {
+    const X=state.extra||{}; if(!X.start)return null; let bal=Number(X.opening)||0, aside=0; const by={}, T=state.transactions.filter(t=>t.date>=X.start&&(extraIn(t)||extraOut(t))).sort((a,b)=>a.date.localeCompare(b.date)), cov={...(state.covers||{})};
+    const tx=m=>{Object.keys(cov).filter(k=>k<=m&&k+"-01">=X.start).forEach(k=>{bal-=Number(cov[k])||0;delete cov[k];});};
+    T.forEach(t=>{const i=extraIn(t),o=extraOut(t);if(i){bal+=i*.8;aside+=i*.2;}else if(t.finalCategory==="Tithe"||t.finalCategory==="Missions"){const u=Math.min(aside,Math.max(0,o));aside-=u;bal-=o-u;}else bal-=o;const m=t.date.slice(0,7);by[m]=bal;});
+    let run=Number(X.opening)||0,c=0; const byM={}, end=(INS.last||X.start).slice(0,7); for(let m=X.start.slice(0,7);m<=end;m=nextMonth(m)){if(by[m]!==undefined)run=by[m];c+=Number(state.covers?.[m])||0;byM[m]=run-c;} tx("9999");
+    const planned=(state.plans||[]).reduce((a,p)=>a+(Number(p.amount)||0),0); return {bal,aside,byM,planned,free:bal-planned,start:X.start};
+  }
+  let extraPer="YTD";
+  function renderExtra() {
+    if(!document.getElementById("extraTab").classList.contains("active"))return; const box=document.getElementById("extraBody"), v=extraView(); if(!v){box.innerHTML=`<div class="card">Import transactions to start tracking extra money.</div>`;return;}
+    const p=periodInfo(extraPer), T=state.transactions.filter(t=>t.date>=p.start&&t.date<=p.end), ins=T.filter(t=>extraIn(t)), outs=T.filter(t=>extraOut(t)), sumI=ins.reduce((a,t)=>a+extraIn(t),0), giv=outs.filter(t=>["Tithe","Missions"].includes(t.finalCategory)), given=giv.reduce((a,t)=>a+extraOut(t),0), sumO=outs.reduce((a,t)=>a+extraOut(t),0)-given;
+    const src={},add=(o,k,n)=>o[k]=(o[k]||0)+n; ins.forEach(t=>add(src,t.finalCategory==="Tax"?"Tax refunds":t.finalCategory===SIDE?SIDE:INS.bonusIds.has(t.id)?"Bonus":"Other deposits",extraIn(t)));
+    const use={}; outs.forEach(t=>add(use,t.trip?`Trip: ${(state.trips||[]).find(x=>x.id===t.trip)?.name||"?"}`:["Tithe","Missions"].includes(t.finalCategory)?"Giving":t.finalCategory,extraOut(t)));
+    const months=[...new Set(p.buckets.map(b=>b.m))].filter(m=>MODEL[m]), short=months.filter(m=>rate(m)&&!["now","part"].includes(rate(m).k)&&MODEL[m].exp>MODEL[m].inc), shortSum=short.reduce((a,m)=>a+MODEL[m].exp-MODEL[m].inc,0), covered=short.reduce((a,m)=>a+(Number(state.covers?.[m])||0),0);
+    const kpi=(t,n,s,c="")=>`<div class="card"><div class="kpi-title">${t}</div><div class="kpi-val ${c}">${n}</div><div class="kpi-sub">${s}</div></div>`, srt=o=>Object.entries(o).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]), S=srt(src),U=srt(use), mS=Math.max(1,...S.map(x=>x[1])), mU=Math.max(1,...U.map(x=>x[1]));
+    const F=INS.full||[], spare=F.reduce((a,m)=>a+(MODEL[m]?.spare||0),0), bills=F.reduce((a,m)=>a+(MODEL[m]?.bills||0),0), pool=spare*.9;
+    box.innerHTML=`<div class="control-bar">${perBtns(extraPer)}<span class="kpi-sub">${niceDate(p.start)} to ${niceDate(p.end)}</span></div>
+      <div class="kpi-grid">${kpi("Extra in",money(sumI),"bonus, refunds, side income","amt-pos")}${kpi("Extra out",money(sumO),"without giving","amt-neg")}${kpi("Given from extra",money(given),`${money(v.aside)} still set aside to give`)}${kpi("Extra balance",minus(v.bal),v.bal<0?"Overspent: move charges back to the budget":`${minus(v.free)} free after plans &bull; since ${niceDate(v.start)}`,v.bal<0?"amt-neg":"amt-pos")}</div>
+      ${shortSum?`<div class="alert-item alert-amber"><span>Everyday life ran ${money(shortSum)} over pay in ${short.length} of these months${covered?`, ${money(covered)} covered from Extra`:""}. Bringing this to zero is what makes extra money truly extra.</span><button type="button" class="warn" id="exMonths">See months</button></div>`:""}
+      <div class="chart-grid"><div class="card"><h3>In, out and balance</h3><div id="exChart">${svgChart({labels:months.map(m=>monthName(m).replace(/ \d{4}$/,` ${m.slice(2,4)}`)),bars:[{name:"In",color:"#22c55e",data:months.map(m=>MODEL[m].extraIn)},{name:"Out",color:"#f43f5e",data:months.map(m=>MODEL[m].extraOut)}],line:months.some(m=>v.byM[m]!==undefined)?{name:"Balance",color:"#f59e0b",data:months.map(m=>v.byM[m]??null)}:null,aria:"Extra money by month"})}</div><div class="kpi-sub">Tap a month for its details. The balance starts ${niceDate(v.start)}; earlier months are history only.</div></div>
+      <div class="card"><h3>Planned uses</h3><div class="kpi-sub" style="margin-bottom:8px;">Set some aside so it is not counted as free.</div>${(state.plans||[]).map((x,i)=>`<div class="queue-item"><span><strong>${esc(x.name)}</strong> ${money(x.amount)}</span><button type="button" class="danger pl-del" data-i="${i}" aria-label="Remove">&times;</button></div>`).join("")||`<p class="kpi-sub">Nothing planned.</p>`}<div style="display:grid;grid-template-columns:1fr 96px auto;gap:6px;"><input type="text" id="plName" placeholder="Summer trip" aria-label="Name" /><input type="number" id="plAmt" min="0" inputmode="decimal" placeholder="$" aria-label="Amount" /><button type="button" class="primary" id="plAdd">Add</button></div><button type="button" id="exWind" style="margin-top:10px;width:100%;">Plan a windfall or bonus</button></div></div>
+      <div class="chart-grid"><div class="card"><h3>Where it came from</h3>${S.length?hbars(S.map(([k,n])=>({name:k,v:n,c:k,color:"var(--green)"})),mS,"ex-src"):`<p class="kpi-sub">No extra money in this period.</p>`}</div><div class="card"><h3>Where it went</h3>${U.length?hbars(U.map(([k,n])=>({name:k,v:n,c:k,color:"var(--red)"})),mU,"ex-use"):`<p class="kpi-sub">Nothing spent from extra in this period.</p>`}</div></div>
+      <div class="chart-grid"><div class="card"><h3>Big bills fund, last ${F.length} full months</h3><table><tbody><tr><td>Third paychecks, after tithe</td><td class="amt-pos">${money(pool)}</td></tr><tr><td>${esc([...RESERVE].join(" and ")||"No big bills chosen")}</td><td class="amt-neg">${money(bills)}</td></tr><tr><td><strong>${pool>=bills?"Left over":"Short"}</strong></td><td class="${pool>=bills?"amt-pos":"amt-neg"}"><strong>${money(pool-bills)}</strong></td></tr></tbody></table><div class="kpi-sub">Two months a year bring a third paycheck. It is kept out of the monthly budget to pay irregular bills.</div></div>
+      <div class="card"><h3>Starting balance</h3><div style="display:grid;grid-template-columns:1fr 1fr auto;gap:6px;align-items:end;"><label class="kpi-sub">Tracking since<input type="date" id="exStart" value="${esc(v.start)}" /></label><label class="kpi-sub">Already set aside ($)<input type="number" id="exOpen" inputmode="decimal" value="${Number(state.extra.opening)||0}" /></label><button type="button" id="exSave">Save</button></div></div></div>`;
+    box.querySelectorAll("[data-per]").forEach(b=>b.addEventListener("click",()=>{extraPer=b.dataset.per;renderExtra();})); box.querySelectorAll("#exChart .sv").forEach(g=>g.addEventListener("click",()=>openMonthAutopsy(months[+g.dataset.i])));
+    const list=(title,l,f)=>{showModal(title,`<div class="table-wrap"><table><tbody>${l.sort((a,b)=>b.date.localeCompare(a.date)).map(t=>`<tr><td>${t.date}</td><td><button type="button" class="lnk" data-id="${escRaw(t.id)}">${esc(t.description)}</button><div class="kpi-sub">${esc(t.finalCategory)}</div></td><td>${minus(f(t))}</td></tr>`).join("")}</tbody></table></div>`);document.querySelectorAll("#modalContent .lnk").forEach(b=>b.addEventListener("click",()=>openTx(b.dataset.id)));};
+    const srcOf=t=>t.finalCategory==="Tax"?"Tax refunds":t.finalCategory===SIDE?SIDE:INS.bonusIds.has(t.id)?"Bonus":"Other deposits", useOf=t=>t.trip?`Trip: ${(state.trips||[]).find(x=>x.id===t.trip)?.name||"?"}`:["Tithe","Missions"].includes(t.finalCategory)?"Giving":t.finalCategory;
+    box.querySelectorAll(".ex-src").forEach(b=>b.addEventListener("click",()=>list(b.dataset.c,ins.filter(t=>srcOf(t)===b.dataset.c),extraIn))); box.querySelectorAll(".ex-use").forEach(b=>b.addEventListener("click",()=>list(b.dataset.c,outs.filter(t=>useOf(t)===b.dataset.c),extraOut)));
+    document.getElementById("exMonths")?.addEventListener("click",()=>{switchTab("dashTab");document.getElementById("monthList").scrollIntoView({behavior:"smooth"});}); document.getElementById("exWind").addEventListener("click",()=>openWindfall(null));
+    document.getElementById("plAdd").addEventListener("click",async()=>{const n=document.getElementById("plName").value.trim(),a=Number(document.getElementById("plAmt").value)||0;if(!n||a<=0)return;(state.plans??=[]).push({id:Date.now(),name:n.slice(0,60),amount:a});await dbSetMeta("plans",state.plans);renderAll();}); box.querySelectorAll(".pl-del").forEach(b=>b.addEventListener("click",async()=>{state.plans.splice(+b.dataset.i,1);await dbSetMeta("plans",state.plans);renderAll();}));
+    document.getElementById("exSave").addEventListener("click",async()=>{const s=document.getElementById("exStart").value;if(!s)return;state.extra={start:s,opening:Number(document.getElementById("exOpen").value)||0};await dbSetMeta("extra",state.extra);renderAll();});
+  }
+
+  // ---------- trips ----------
+  // Checking rows post late; the purchase date is usually written in the description.
+  function purchaseDate(t) { const m=[...t.description.matchAll(/(?:^|\s)(\d{2})\/(\d{2})(?=\D|\d{3}|$)/g)].at(-1); if(!m||+m[1]<1||+m[1]>12||+m[2]<1||+m[2]>31)return t.date; let y=+t.date.slice(0,4); if(`${m[1]}-${m[2]}`>t.date.slice(5))y--; const d=`${y}-${m[1]}-${m[2]}`,g=dayGap(d,t.date); return g>=0&&g<=10?d:t.date; }
+  const ONLINE=/amazon|amzn|\.com|apple|google|steam|paypal|temu|aliexpress|etsy/i;
+  function tripCandidates(tr) {
+    return state.transactions.filter(t=>t.amount<0&&!t.trip&&!(t.tripNo||[]).includes(tr.id)&&t.date>=tr.start&&t.date<=addDays(tr.end,10)&&!NON_SPEND_CATS.has(t.finalCategory)&&t.finalCategory!=="Tax"&&!FIXED.has(t.finalCategory)&&!RESERVE.has(t.finalCategory)).map(t=>{const d=purchaseDate(t),inside=d>=tr.start&&d<=tr.end,late=!inside&&t.kind==="bank"&&d===t.date&&d>tr.end&&d<=addDays(tr.end,3);return inside||late?{t,late,on:t.finalCategory===TRAVEL||(!late&&!tr.solo&&!ONLINE.test(t.description)&&!["AMAZON","Medical",PAYBACK].includes(t.finalCategory)&&!EXTRA_CATS.has(t.finalCategory))}:null;}).filter(Boolean).sort((a,b)=>a.t.date.localeCompare(b.t.date));
+  }
+  const tripPending = () => (state.trips||[]).reduce((a,t)=>a+tripCandidates(t).length,0);
+  function joinTrip(t,id) { if(!t.trip){t.orig=t.finalCategory;t.om=!!t.manual;} t.trip=id; t.finalCategory=TRAVEL; t.manual=true; t.ruleHook=null; }
+  function leaveTrip(t) { if(!t.trip)return; t.tripNo=[...new Set([...(t.tripNo||[]),t.trip])]; t.finalCategory=validCat(t.orig||TRAVEL); t.manual=!!t.om; t.trip=null; t.orig=null; }
+  const tripPicks={};
+  function renderTripTriage() {
+    const box=document.getElementById("tripTriage"), L=(state.trips||[]).map(tr=>({tr,c:tripCandidates(tr)})).filter(x=>x.c.length);
+    box.innerHTML=L.map(({tr,c})=>{const P=tripPicks[tr.id]??={},on=x=>P[x.t.id]??x.on;return `<div class="trip-box" data-t="${tr.id}"><div class="mr-h"><b>${esc(tr.name)}</b><span class="kpi-sub">${niceDate(tr.start)} to ${niceDate(tr.end)}</span></div><p class="kpi-sub">Ticked charges become ${esc(TRAVEL)}, paid from Extra. Untick what was normal life. No rules are created.${tr.solo?" Only some of you travelled, so home charges start unticked.":""}</p>${c.map(x=>`<label class="tc"><input type="checkbox" data-id="${escRaw(x.t.id)}" ${on(x)?"checked":""} /><span>${esc(x.t.description)}<span class="kpi-sub"> ${purchaseDate(x.t).slice(5)} &bull; ${esc(x.t.finalCategory)}${x.late?" &bull; posted after the trip":""}</span></span><b>${money(x.t.amount)}</b></label>`).join("")}<div class="flash-actions" style="margin-top:8px;"><button type="button" class="tt-none">Untick all</button><button type="button" class="primary tt-ok"></button></div></div>`;}).join("");
+    box.querySelectorAll(".trip-box").forEach(b=>{const id=b.dataset.t,ck=[...b.querySelectorAll("input")],ok=b.querySelector(".tt-ok"),by=new Map(state.transactions.map(t=>[t.id,t])),lab=()=>{const s=ck.filter(c=>c.checked);ok.textContent=`Confirm ${s.length} (${money(s.reduce((a,c)=>a+by.get(c.dataset.id).amount,0))})`;};lab();ck.forEach(c=>c.addEventListener("change",()=>{tripPicks[id][c.dataset.id]=c.checked;lab();}));b.querySelector(".tt-none").addEventListener("click",()=>{ck.forEach(c=>{c.checked=false;tripPicks[id][c.dataset.id]=false;});lab();});ok.addEventListener("click",async()=>{const ch=[];ck.forEach(c=>{const t=by.get(c.dataset.id);if(c.checked)joinTrip(t,id);else t.tripNo=[...(t.tripNo||[]),id];ch.push(t);});delete tripPicks[id];await dbPutTx(ch);renderAll();});});
+  }
+  const tripGroup = t => { const c=t.orig||TRAVEL,d=t.description; if(/eating out|grocer/i.test(c))return "Food"; if(/gasoline|toll|parking/i.test(c))return "Gas and tolls"; if(/\bair(\d|\s|$)|airlines?|flight|volaris/i.test(d))return "Flights"; if(/hotel|\binn\b|airbnb|vrbo|lodg|resort|motel|camp/i.test(d))return "Lodging"; if(/fun/i.test(c))return "Fun"; return c===TRAVEL?"Other travel":c; };
+  let tripOpen=null, tripFind="";
+  function renderTrips() {
+    if(!document.getElementById("tripsTab").classList.contains("active"))return; const box=document.getElementById("tripsBody"), L=[...(state.trips||[])].sort((a,b)=>b.start.localeCompare(a.start)), of=id=>state.transactions.filter(t=>t.trip===id), tot=l=>l.reduce((a,t)=>a-t.amount,0), n=tripPending();
+    const done=L.filter(t=>of(t.id).length).reverse(), loose=state.transactions.filter(t=>t.finalCategory===TRAVEL&&!t.trip&&t.date>=(INS.last||"").slice(0,4)&&t.amount<0);
+    box.innerHTML=`${n?`<div class="alert-item alert-amber"><span>${n} charge(s) from your trip dates are waiting for a yes or no.</span><button type="button" class="warn" id="tpRev">Review in Triage</button></div>`:""}<div class="chart-grid"><div class="card"><h3 id="tpTitle">New trip</h3><div class="stack"><input type="hidden" id="tpId" /><input type="text" id="tpName" maxlength="60" placeholder="Name, e.g. Summer lake trip" aria-label="Trip name" /><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><label class="kpi-sub">First day<input type="date" id="tpA" /></label><label class="kpi-sub">Last day<input type="date" id="tpB" /></label></div><input type="number" id="tpBud" min="0" inputmode="decimal" placeholder="Budget ($, optional)" aria-label="Budget" /><label class="kpi-sub"><input type="checkbox" id="tpSolo" /> Only some of us travelled</label><div id="tpErr" class="amt-neg"></div><button type="button" class="primary" id="tpSave">Save trip</button></div></div>
+      <div class="card"><h3>Trips compared</h3>${done.length?svgChart({labels:done.map(t=>t.name.slice(0,12)),bars:[{name:"Total",color:"#38bdf8",data:done.map(t=>tot(of(t.id)))}],aria:"Trip totals"}):`<p class="kpi-sub">Confirmed trips appear here.</p>`}${loose.length?`<p class="kpi-sub">${loose.length} ${esc(TRAVEL)} charge(s) this year, ${money(tot(loose))}, are not in a trip. Open a trip to add them.</p>`:""}</div></div>${L.map(tr=>{const l=of(tr.id),sum=tot(l),days=dayGap(tr.start,tr.end)+1,g={},open=tripOpen===tr.id;l.forEach(t=>{const k=tripGroup(t);g[k]=(g[k]||0)-t.amount;});const G=Object.entries(g).sort((a,b)=>b[1]-a[1]),q=tripFind.toLowerCase(),near=open?state.transactions.filter(t=>!t.trip&&t.amount<0&&!NON_SPEND_CATS.has(t.finalCategory)&&(q?t.description.toLowerCase().includes(q)||t.finalCategory.toLowerCase().includes(q):t.finalCategory===TRAVEL)).sort((a,b)=>Math.abs(dayGap(tr.start,a.date))-Math.abs(dayGap(tr.start,b.date))).slice(0,15):[];
+      return `<div class="card"><button type="button" class="mrow tp-h" data-t="${tr.id}" style="margin:0;"><span class="mr-h"><b>${esc(tr.name)}</b><b>${money(sum)}</b></span><span class="mr-r">${niceDate(tr.start)} to ${niceDate(tr.end)} &bull; ${days} day(s) &bull; ${money(sum/days)} a day${tr.budget?` &bull; <span class="${sum>tr.budget?"amt-neg":"amt-pos"}">${sum>tr.budget?"over":"under"} budget by ${money(sum-tr.budget)}</span>`:""}</span></button>${open?`<div style="margin-top:10px;">${G.length?hbars(G.map(([k,v])=>({name:k,v})),G[0][1]):`<p class="kpi-sub">No confirmed charges yet.</p>`}<div class="table-wrap" style="margin-top:8px;max-height:280px;"><table><tbody>${l.sort((a,b)=>a.date.localeCompare(b.date)).map(t=>`<tr><td>${t.date.slice(5)}</td><td>${esc(t.description)}<div class="kpi-sub">was ${esc(t.orig||TRAVEL)}</div></td><td>${money(t.amount)}</td><td><button type="button" class="tp-out" data-id="${escRaw(t.id)}" aria-label="Remove from trip">&times;</button></td></tr>`).join("")}</tbody></table></div><div class="stack" style="margin-top:10px;"><strong>Add a charge from any date</strong><input type="text" id="tpFind" placeholder="Search, e.g. flight, airbnb" value="${esc(tripFind)}" aria-label="Search charges" />${near.map(t=>`<div class="queue-item" style="margin:0;"><span>${esc(t.description)}<span class="kpi-sub"> ${t.date} &bull; ${money(t.amount)}</span></span><button type="button" class="tp-add" data-id="${escRaw(t.id)}">Add</button></div>`).join("")||`<span class="kpi-sub">No matches.</span>`}</div><div style="display:flex;gap:8px;margin-top:10px;"><button type="button" class="tp-edit">Edit dates</button><button type="button" class="danger tp-del">Delete trip</button></div></div>`:""}</div>`;}).join("")}`;
+    const $=i=>document.getElementById(i); $("tpRev")?.addEventListener("click",()=>switchTab("triageTab"));
+    $("tpSave").addEventListener("click",async()=>{const name=$("tpName").value.trim(),a=$("tpA").value,b=$("tpB").value;if(!name||!a||!b||b<a)return $("tpErr").textContent=!name?"Give the trip a name.":"Check the dates.";const id=$("tpId").value,o={name,start:a,end:b,budget:Number($("tpBud").value)||0,solo:$("tpSolo").checked};state.trips??=[];const ex=state.trips.find(t=>t.id===id);if(ex)Object.assign(ex,o);else state.trips.push({id:"t"+Date.now(),...o});await dbSetMeta("trips",state.trips);renderAll();});
+    box.querySelectorAll(".tp-h").forEach(b=>b.addEventListener("click",()=>{tripOpen=tripOpen===b.dataset.t?null:b.dataset.t;tripFind="";renderTrips();})); const cur=(state.trips||[]).find(t=>t.id===tripOpen), get=id=>state.transactions.find(t=>t.id===id);
+    box.querySelectorAll(".tp-out").forEach(b=>b.addEventListener("click",async()=>{const t=get(b.dataset.id);leaveTrip(t);await dbPutTx([t]);renderAll();})); box.querySelectorAll(".tp-add").forEach(b=>b.addEventListener("click",async()=>{const t=get(b.dataset.id);joinTrip(t,tripOpen);await dbPutTx([t]);renderAll();}));
+    $("tpFind")?.addEventListener("change",e=>{tripFind=e.target.value;renderTrips();});
+    box.querySelector(".tp-edit")?.addEventListener("click",()=>{$("tpTitle").textContent="Edit trip";$("tpId").value=cur.id;$("tpName").value=cur.name;$("tpA").value=cur.start;$("tpB").value=cur.end;$("tpBud").value=cur.budget||"";$("tpSolo").checked=!!cur.solo;$("tpTitle").scrollIntoView({behavior:"smooth",block:"center"});});
+    box.querySelector(".tp-del")?.addEventListener("click",async()=>{const l=of(cur.id);if(!confirm(`Delete "${cur.name}"? Its ${l.length} charge(s) go back to their old categories.`))return;l.forEach(leaveTrip);state.trips=state.trips.filter(t=>t.id!==cur.id);tripOpen=null;await dbPutTx(l);await dbSetMeta("trips",state.trips);renderAll();});
+  }
+
+  // ---------- edit one transaction ----------
+  function openTx(id) {
+    const t=state.transactions.find(x=>x.id===id); if(!t)return; const auto=(()=>{const p=t.paid;t.paid=null;const a=paidFrom(t);t.paid=p;return a;})(), sp=!!spendOf(t)||t.amount<0;
+    showModal("Change this one", `<div class="stack"><div><strong>${t.amount<0?"-":"+"}$${Math.abs(t.amount).toFixed(2)}</strong> &bull; ${t.date}<div class="kpi-sub">${esc(t.description)}</div></div><label class="kpi-sub">Category<select id="etC">${CATEGORIES.map(c=>`<option value="${esc(c)}" ${c===t.finalCategory?"selected":""}>${esc(c)}</option>`).join("")}</select></label>${sp?`<label class="kpi-sub">Paid from<select id="etP"><option value="">Automatic (${PAID[auto]})</option>${Object.entries(PAID).map(([k,l])=>`<option value="${k}" ${t.paid===k?"selected":""}>${l}</option>`).join("")}</select></label><label class="kpi-sub">Trip<select id="etT"><option value="">None</option>${(state.trips||[]).map(x=>`<option value="${esc(x.id)}" ${t.trip===x.id?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`:""}<div class="kpi-sub">Only this transaction changes. No rule is created.</div><div style="display:flex;gap:8px;"><button type="button" class="primary" id="etS">Save</button><button type="button" id="etR">Send to Triage</button></div></div>`);
+    const done=async()=>{await dbPutTx([t]);closeModal();renderAll();};
+    document.getElementById("etS").addEventListener("click",()=>{const c=document.getElementById("etC").value,p=document.getElementById("etP"),tr=document.getElementById("etT")?.value||"",was=t.finalCategory; if(p)t.paid=p.value||null; if(tr!==(t.trip||"")){leaveTrip(t);if(tr)joinTrip(t,tr);} if(c!==was){if(t.trip&&c!==TRAVEL)leaveTrip(t);t.finalCategory=c;t.manual=true;t.ruleHook=null;t.ack=false;t.net=t.amount>0&&spendable().includes(c);} done();});
+    document.getElementById("etR").addEventListener("click",()=>{leaveTrip(t);t.finalCategory="Unexpected Expenses";t.manual=true;t.ruleHook=null;t.ack=false;t.net=false;done();});
+  }
+
+  // ---------- a settings-only file: caps and setup, never transactions ----------
+  async function applyPlan(d,name,logs) {
+    const goals=Object.entries(d.goals||{}).filter(([k,v])=>CATEGORIES.includes(k)&&isFinite(v)), people=(d.people||[]).map(String), trips=(d.trips||[]).filter(t=>t&&t.name&&/^\d{4}-\d\d-\d\d$/.test(t.start)&&/^\d{4}-\d\d-\d\d$/.test(t.end));
+    if(!confirm(`Apply the plan in ${name}?\n\n${goals.length} caps are replaced, ${trips.length} trip(s) and ${people.length} family name(s) are added.\nYour transactions are not touched.`)){logs.push(`[PLAN] ${name}: cancelled.`);return;}
+    goals.forEach(([k,v])=>state.goals[k]=Number(v)); ["fixed","reserve","extraCats","seasonal"].forEach(k=>{if(Array.isArray(d[k]))CFG[k]=d[k].filter(c=>CATEGORIES.includes(c));}); state.config=applyConfig(CFG);
+    state.people=[...new Set([...(state.people||[]),...people.map(p=>p.toLowerCase().trim()).filter(p=>p.length>=4)])]; state.trips??=[]; trips.forEach((t,i)=>{if(!state.trips.some(x=>x.name===t.name))state.trips.push({id:"p"+Date.now()+i,name:String(t.name).slice(0,60),start:t.start,end:t.end,budget:Number(t.budget)||0,solo:!!t.solo});});
+    for(const k of ["goals","config","people","trips"])await dbSetMeta(k,state[k]); logs.push(`[PLAN] ${name}: applied. Budget is ${money(monthlyBudget())} a month.`);
+  }
+  function renderPeople() {
+    const el=document.getElementById("peopleList"); el.innerHTML=(state.people||[]).map((p,i)=>`<span class="pill">${esc(p)} <button type="button" class="pp-del" data-i="${i}" aria-label="Remove ${esc(p)}">&times;</button></span>`).join(" ")||`<span class="kpi-sub">No names yet.</span>`;
+    el.querySelectorAll(".pp-del").forEach(b=>b.addEventListener("click",async()=>{state.people.splice(+b.dataset.i,1);await dbSetMeta("people",state.people);renderPeople();}));
   }
 
   function switchTab(tabId) {
     document.querySelectorAll(".tab-btn,.bnav-btn,.tab-panel").forEach(x=>x.classList.remove("active"));
     document.querySelectorAll(`[data-tab="${tabId}"]`).forEach(x=>x.classList.add("active"));
-    document.getElementById(tabId).classList.add("active"); if(tabId==="rulesTab")renderRules(); document.body.classList.toggle("quiet",!["simTab","dashTab"].includes(tabId));
+    document.getElementById(tabId).classList.add("active"); if(tabId==="rulesTab")renderRules(); if(tabId==="extraTab")renderExtra(); if(tabId==="tripsTab")renderTrips(); document.body.classList.toggle("quiet",!["simTab","dashTab"].includes(tabId));
     window.scrollTo({top:0,behavior:"smooth"});
   }
 
@@ -1027,33 +1258,28 @@
     buildCatMonth(); renderSimulatorLists(); runPurchaseSimulator();
     const startD=document.getElementById("startDateInput").value||"2026-01-01";
     const endD=document.getElementById("endDateInput").value||"2026-12-31";
-    const excl=document.getElementById("excludeTransfersChk").checked, catchUp=document.getElementById("catchUpModeChk").checked;
+    const one=document.getElementById("viewSel").value==="one", catchUp=document.getElementById("catchUpModeChk").checked;
     const rangeTx=state.transactions.filter(t=>t.date>=startD&&t.date<=endD);
 
-    const normal=document.getElementById("normalChk").checked; let taxNet=0,offIn=0,offOut=0,base=0,totalIn=0,inC=0,totalOut=0,outC=0,titheAct=0,missionsAct=0,refunds=0,hiddenMissions=0;
-    const byMonth={},spendByCat={},creditsByCat={};
+    let taxNet=0,base=0,totalIn=0,inC=0,totalOut=0,outC=0,titheAct=0,missionsAct=0,refunds=0,hiddenMissions=0,other=0;
+    const spendByCat={},creditsByCat={};
     rangeTx.forEach(t=>{
-      const m=t.date.slice(0,7),c=t.finalCategory; if(!byMonth[m])byMonth[m]={inc:0,exp:0,tax:0};
-      base+=givingBase(t);
-      if(c==="Tithe")titheAct-=t.amount; if(c==="Missions")missionsAct-=t.amount;
-      if(normal&&(INS.oneOff.has(t.id)||c==="Tax")){if(t.amount>0)offIn+=t.amount;else offOut-=t.amount;return;}
-      if(c==="Tax"){taxNet+=t.amount;byMonth[m].tax+=t.amount;return;}
-      if(t.amount>0&&(c==="INCOME"||c===SIDE||!excl)){totalIn+=t.amount;inC++;byMonth[m].inc+=t.amount;return;}
-      const v=excl?spendOf(t):Math.max(0,-t.amount);
-      if(!v){if(t.amount>0&&!t.ack&&!NON_SPEND_CATS.has(c))creditsByCat[c]=(creditsByCat[c]||0)+t.amount;return;}
-      if(catchUp&&c==="Missions"){hiddenMissions+=v;return;}
-      if(v<0)refunds-=v; else outC++;
-      totalOut+=v;byMonth[m].exp+=v;spendByCat[c]=(spendByCat[c]||0)+v;
+      const c=t.finalCategory; base+=givingBase(t); if(c==="Tithe")titheAct-=t.amount; if(c==="Missions")missionsAct-=t.amount;
+      if(c==="Tax"){if(!one)taxNet+=t.amount;return;}
+      if(t.amount>0&&(c==="INCOME"||c===SIDE)){if(!one||isPay(t)){totalIn+=t.amount;inC++;}return;}
+      const v=spendOf(t); if(!v){if(t.amount>0&&!t.ack&&!NON_SPEND_CATS.has(c))creditsByCat[c]=(creditsByCat[c]||0)+t.amount;return;}
+      if(one&&paidFrom(t)!==BUDGET){other+=v;return;} if(catchUp&&c==="Missions"){hiddenMissions+=v;return;}
+      if(v<0)refunds-=v; else outC++; totalOut+=v;spendByCat[c]=(spendByCat[c]||0)+v;
     });
-
-    const months=Object.keys(byMonth).sort(), numM=Math.max(1,months.length), totalBudget=spendable().reduce((a,c)=>a+(Number(state.goals[c])||0),0), net=totalIn-totalOut+taxNet;
+    const lastM=(INS.last||endD).slice(0,7), months=Object.keys(MODEL).filter(m=>m>=startD.slice(0,7)&&m<=endD.slice(0,7)&&m<=lastM).sort(), numM=Math.max(1,months.length), totalBudget=one?monthlyBudget():spendable().reduce((a,c)=>a+(Number(state.goals[c])||0),0), net=totalIn-totalOut+taxNet;
+    [["tIn",one?"Pay in":"All income"],["tOut",one?"Spent from budget":"All spending"],["tNet",net>=0?"Left over":"Short"]].forEach(([i,x])=>document.getElementById(i).textContent=x);
     document.getElementById("kpiIn").textContent=`$${totalIn.toLocaleString(undefined,{maximumFractionDigits:0})}`;
-    document.getElementById("kpiInSub").textContent=`${inC} inflows`;
+    document.getElementById("kpiInSub").textContent=one?`${inC} paychecks, two a month`:`${inC} deposits`;
     document.getElementById("kpiOut").textContent=`$${totalOut.toLocaleString(undefined,{maximumFractionDigits:0})}`;
-    document.getElementById("kpiOutSub").textContent=`${outC} outflows, less ${money(refunds)} refunds${hiddenMissions?` \u2022 HIDES ${money(hiddenMissions)} missions`:""}`;
+    document.getElementById("kpiOutSub").textContent=`${outC} charges, less ${money(refunds)} refunds${one&&other?` \u2022 ${money(other)} paid from extra or big bills`:""}${hiddenMissions?` \u2022 HIDES ${money(hiddenMissions)} missions`:""}`;
     const netEl=document.getElementById("kpiNet"); netEl.textContent=`${net>=0?'+':'-'}$${Math.abs(net).toLocaleString(undefined,{maximumFractionDigits:0})}`; netEl.className="kpi-val "+(net>=0?"amt-pos":"amt-neg");
 
-    document.getElementById("kpiNetSub").textContent=normal?`One-offs left out: ${money(offIn)} in, ${money(offOut)} out`:taxNet?`In - Out ${taxNet>0?"+":"-"} ${money(taxNet)} tax`:"In minus Out";
+    document.getElementById("kpiNetSub").textContent=`${niceDate(startD)} to ${niceDate(endD>localDate()?localDate():endD)}${taxNet?`, with ${minus(taxNet)} tax`:""}`;
     const dadEl=document.getElementById("dadBanner");
     if(document.getElementById("dadJokesChk").checked){dadEl.style.display="block";dadEl.textContent=(net>=0?DAD_POS:DAD_NEG)[months.length%2];dadEl.className="dad-banner"+(net<0?" neg":"");}
     else dadEl.style.display="none";
@@ -1066,43 +1292,46 @@
     document.getElementById("missionsBar").style.width=`${mT>0?Math.min(100,(missionsAct/mT)*100):0}%`;
     document.getElementById("missionsStatus").textContent=`${mT>0?Math.round((missionsAct/mT)*100):0}%`;
     document.getElementById("missionsMeta").textContent=`$${missionsAct.toFixed(0)} \u2022 $${Math.max(0,mT-missionsAct).toFixed(0)} left`;
-    const avgInc=totalIn/numM, avgOut=totalOut/numM, margin=avgInc-avgOut;
+    const fm=months.filter(m=>INS.fullAll.has(m)), av=k=>fm.length?fm.reduce((a,m)=>a+MODEL[m][k],0)/fm.length:0, avgInc=av(one?"inc":"allIn"), avgOut=av(one?"exp":"allOut"), margin=avgInc-avgOut;
     document.getElementById("marginBar").style.width=`${avgInc>0?Math.max(0,Math.min(100,(margin/avgInc)*100)):0}%`;
     document.getElementById("marginStatus").textContent=margin>=0?`+$${margin.toFixed(0)}/m`:`-$${Math.abs(margin).toFixed(0)}/m`;
-    document.getElementById("marginMeta").textContent=`Avg in ${money(avgInc)} vs actual out ${money(avgOut)} (caps ${money(totalBudget)})`;
+    document.getElementById("marginMeta").textContent=`Avg in ${money(avgInc)} vs out ${money(avgOut)} (budget ${money(totalBudget)})`;
 
-    const expArr=months.map(m=>byMonth[m].exp), incArr=months.map(m=>byMonth[m].inc), capArr=months.map(()=>totalBudget);
+    const expArr=months.map(m=>one?MODEL[m].exp:MODEL[m].allOut), incArr=months.map(m=>one?MODEL[m].inc:MODEL[m].allIn), capArr=months.map(()=>totalBudget);
     const avgOf=a=>a.length?a.slice(-3).reduce((x,y)=>x+y,0)/Math.min(3,a.length):0;
     let worstIdx=-1,worstNet=Infinity,cum=0,cumArr=[];
-    months.forEach((m,i)=>{const mn=incArr[i]-expArr[i]+byMonth[m].tax;cum+=mn;cumArr.push(cum);if(mn<worstNet){worstNet=mn;worstIdx=i;}});
+    months.forEach((m,i)=>{const mn=incArr[i]-expArr[i]+(one?0:MODEL[m].tax);cum+=mn;cumArr.push(cum);if(INS.fullAll.has(m)&&m+"-01">=INS.reliable&&mn<worstNet){worstNet=mn;worstIdx=i;}});
     latestSummary={rangeTx,taxNet,months,numM,spendByCat,creditsByCat,totalIn,totalOut,expArr,incArr,capArr,worstMonth:worstIdx>=0?months[worstIdx]:null,worstNet};
-    document.getElementById("kpiWorst").textContent=latestSummary.worstMonth||"\u2014";
+    document.getElementById("kpiWorst").textContent=latestSummary.worstMonth?monthName(latestSummary.worstMonth):"\u2014";
     document.getElementById("kpiWorstSub").textContent=latestSummary.worstMonth?`${worstNet>=0?'+':'-'}$${Math.abs(worstNet).toFixed(0)}`:"";
 
-    drawChart("trendChart","trendTooltip",months,[{name:"Cap",data:capArr,color:"#38bdf8",dashed:true,forecast:[totalBudget]},{name:"Spent",data:expArr,color:"#f43f5e",forecast:[avgOf(expArr)]},{name:"Income",data:incArr,color:"#22c55e",forecast:[avgOf(incArr)]}],-1,"trend",i=>{if(months[i])openMonthAutopsy(months[i]);});
+    drawChart("trendChart","trendTooltip",months,[{name:"Cap",data:capArr,color:"#38bdf8",dashed:true,forecast:[totalBudget]},{name:"Spent",data:expArr,color:"#f43f5e",forecast:[avgOf(expArr)]},{name:one?"Pay":"Income",data:incArr,color:"#22c55e",forecast:[one&&INS.pay?INS.pay.med*2:avgOf(incArr)]}],-1,"trend",i=>{if(months[i])openMonthAutopsy(months[i]);});
     drawChart("netChart","netTooltip",months,[{name:"Net",data:cumArr,color:"#f59e0b"}],worstIdx,"net",i=>{if(months[i])openMonthAutopsy(months[i]);});
 
-    const tb=document.getElementById("monthTableBody");
-    tb.innerHTML=months.map((m,i)=>{const tx=byMonth[m].tax,mn=incArr[i]-expArr[i]+tx;return `<tr style="cursor:pointer" data-m="${m}"><td>${m}</td><td class="amt-pos">$${incArr[i].toFixed(0)}</td><td class="amt-neg">$${expArr[i].toFixed(0)}</td><td>${tx?minus(tx):"&mdash;"}</td><td class="${mn>=0?'amt-pos':'amt-neg'}">${mn>=0?'+':'-'}$${Math.abs(mn).toFixed(0)}</td><td>${i===worstIdx?'<span class="pill pill-red">Worst</span>':'<span class="pill">OK</span>'}</td></tr>`;}).join("");
-    tb.querySelectorAll("tr[data-m]").forEach(tr=>tr.addEventListener("click",()=>openMonthAutopsy(tr.dataset.m)));
+    renderMonths(months);
 
-    const plan=planItems().filter(x=>x.over>0).slice(0,6), tl=document.getElementById("trimList");
-    tl.innerHTML=plan.length?plan.map(x=>`<button type="button" class="trim-card" data-c="${esc(x.c)}"><strong>${esc(x.c)}</strong><div class="amt-neg" style="font-size:0.95rem;font-weight:700;">${money(x.over*INS.full.length)} over</div><div style="font-size:0.78rem;color:var(--muted);">${x.lumpy?`${money(x.total)} of ${money(x.cap*INS.full.length)} yearly goal`:`${money(x.avg/4.33)}/wk &rarr; goal ${money(x.cap/4.33)}/wk`}<br>${esc(trendText(x))}</div></button>`).join(""):`<p style="color:var(--muted);margin:0;">${INS.full.length?"Every category with a cap is within its goal.":"Import transactions and set caps to see a plan."}</p>`;
+    const items=planItems(), W=INS.base||[], nm=nextMonth(lastM), fc=forecastMonth(nm), payN=(INS.pay?.med||0)*2, starts=items.filter(x=>x.over>0&&!ESSENTIAL.has(x.c)).slice(0,2).map(x=>x.c);
+    document.getElementById("planWin").textContent=W.length?`based on ${monthName(W[0])} to ${monthName(W.at(-1))}${W.length<3?" (early estimate)":""}`:"";
+    document.getElementById("planFore").innerHTML=W.length&&payN?`<strong style="color:var(--text);">${monthName(nm)} forecast: ${money(fc)}</strong> against ${money(payN)} of pay, so ${fc>payN?`<span class="amt-neg">${money(fc-payN)} short</span>`:`<span class="amt-pos">${money(payN-fc)} left over</span>`} if nothing changes.${noteOf(`${+nm.slice(0,4)-1}${nm.slice(4)}`)?.kind==="repeat"?` Last year&rsquo;s note: ${esc(noteOf(`${+nm.slice(0,4)-1}${nm.slice(4)}`).text)}`:""}`:"";
+    const plan=items.filter(x=>x.over>0).slice(0,6), tl=document.getElementById("trimList");
+    tl.innerHTML=plan.length?plan.map(x=>`<button type="button" class="trim-card" data-c="${esc(x.c)}"><strong>${esc(x.c)}</strong>${starts.includes(x.c)?` <span class="pill pill-warn">Start here</span>`:""}<div class="amt-neg" style="font-size:0.95rem;font-weight:700;">${money(x.over)} over a month</div><div style="font-size:0.78rem;color:var(--muted);">${x.lumpy?`${money(x.total)} of ${money(x.cap*x.n)} in ${x.n} month(s)`:`${money(x.avg/4.33)}/wk &rarr; goal ${money(x.cap/4.33)}/wk`}<br>${esc(trendText(x))}</div></button>`).join(""):`<p style="color:var(--muted);margin:0;">${INS.full.length?"Every category with a cap is within its goal.":"Import transactions and set caps to see a plan."}</p>`;
     tl.querySelectorAll(".trim-card").forEach(b=>b.addEventListener("click",()=>openPlan(b.dataset.c)));
 
     const mSel=document.getElementById("monthPickSelect"), prevM=mSel.value;
     mSel.innerHTML=months.map(m=>`<option value="${m}">${m}</option>`).join("");
     mSel.value=months.includes(prevM)?prevM:(months[months.length-1]||"");
-    const mSpend={}; rangeTx.filter(t=>t.date.startsWith(mSel.value)).forEach(t=>{const v=spendOf(t);if(v)mSpend[t.finalCategory]=(mSpend[t.finalCategory]||0)+v;});
-    const compList=Object.entries(mSpend).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,8);
-    const maxC=Math.max(...compList.map(x=>Math.max(x[1],poolFor(x[0],mSel.value))),1);
-    document.getElementById("compBarsContainer").innerHTML=compList.map(([cat,val])=>{const has=Number(state.goals[cat]||0)>0,eff=poolFor(cat,mSel.value);const col=has&&val>eff?"var(--red)":(eff>0&&val>=eff*0.8?"var(--amber)":"var(--green)");return `<div class="comp-row"><div style="font-size:0.76rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(cat)}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,(val/maxC)*100)}%;background:${col};"></div></div><div style="text-align:right;font-size:0.74rem;">$${val.toFixed(0)}/${has?(eff<0?'-':'')+money(eff):'no cap'}</div></div>`;}).join("");
+    const md=MODEL[mSel.value]?.cats||{}, vary=Object.entries(md).filter(([c,v])=>v>0&&!FIXED.has(c)).sort((a,b)=>b[1]-a[1]).slice(0,12), fx=Object.entries(md).filter(([c,v])=>v>0&&FIXED.has(c)).sort((a,b)=>b[1]-a[1]), maxC=Math.max(1,...vary.map(x=>Math.max(x[1],poolFor(x[0],mSel.value))));
+    const cRow=([c,v],bar)=>{const has=Number(state.goals[c]||0)>0,eff=Math.max(Number(state.goals[c]||0),poolFor(c,mSel.value)),col=has&&v>eff?"var(--red)":has&&v>=eff*.8?"var(--amber)":"var(--green)";return `<button type="button" class="comp-row" data-c="${esc(c)}"><span style="font-size:0.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(c)}</span>${bar?`<span class="bar-track"><span class="bar-fill" style="display:block;width:${Math.min(100,v/maxC*100)}%;background:${col};"></span></span>`:"<span></span>"}<span style="text-align:right;font-size:0.76rem;">${money(v)} / ${has?minus(eff):"no cap"}</span></button>`;};
+    const bigF=Object.keys(TYP).filter(c=>FIXED.has(c)&&TYP[c]>500).sort((a,b)=>TYP[b]-TYP[a])[0], pays=bigF?state.transactions.filter(t=>t.finalCategory===bigF&&t.amount<0).sort((a,b)=>a.date.localeCompare(b.date)):[]; let chg=""; for(let k=pays.length-1;k>0&&!chg;k--){const a=-pays[k-1].amount,b=-pays[k].amount;if(a>500&&b>500&&Math.abs(b-a)>a*.01&&dayGap(pays[k].date,INS.last)<200)chg=`${bigF} changed from ${money(a)} to ${money(b)} on ${niceDate(pays[k].date)}.`;}
+    const cb=document.getElementById("compBarsContainer"); cb.innerHTML=(vary.map(x=>cRow(x,true)).join("")||`<p class="kpi-sub">No everyday spending in this month.</p>`)+(fx.length?`<details style="margin-top:6px;"><summary style="cursor:pointer;padding:8px 6px;font-size:0.84rem;"><strong>Fixed bills: ${money(fx.reduce((a,x)=>a+x[1],0))}</strong> <span class="kpi-sub">tap to open</span></summary>${fx.map(x=>cRow(x,false)).join("")}${chg?`<div class="kpi-sub" style="padding:6px;color:var(--amber);">${esc(chg)}</div>`:""}</details>`:""); cb.querySelectorAll("[data-c]").forEach(b=>b.addEventListener("click",()=>openAnalysis(b.dataset.c)));
 
     document.getElementById("importStatus").textContent=`Ready: ${state.transactions.length} rows \u2022 ${state.rules.length} rules.`;
     const banner=document.getElementById("alertsBanner"); banner.innerHTML="";
     const unmapped=state.transactions.filter(t=>t.finalCategory==="Unexpected Expenses");
     const alert_=(txt,btn,fn)=>{const el=document.createElement("div");el.className="alert-item alert-amber";const sp=document.createElement("span");sp.textContent=txt;el.appendChild(sp);if(fn){const b=document.createElement("button");b.type="button";b.className="warn";b.textContent=btn;b.addEventListener("click",fn);el.appendChild(b);}banner.appendChild(el);};
     if(!db||storageError)alert_(db?`A change could not be saved (${storageError}).`:"This browser is blocking storage, so nothing will be kept after you close it. Open the app from its web address instead of the downloaded file.","Export now",()=>document.getElementById("exportBtn").click());
+    const tp=tripPending(); if(tp)alert_(`${tp} charge(s) from trip dates need a yes or no.`,"Review trip",()=>switchTab("triageTab"));
+    { const x=extraView(); if(x&&x.bal<-.5)alert_(`Extra money is overspent by ${money(x.bal)}.`,"Open Extra",()=>switchTab("extraTab")); }
     if(unmapped.length)alert_(`${unmapped.length} item(s) need a category.`,"Go to Triage",()=>switchTab("triageTab"));
     const unc=uncounted(startD,endD),uSum=unc.reduce((a,t)=>a+t.amount,0),uSide=unc.filter(maybeSide).length; if(uSide||uSum>=500)alert_(`${money(uSum)} of deposits are not counted.${uSide?` ${uSide} may be ${SIDE}.`:""}`,"Review deposits",()=>openDeposits(startD,endD));
     const big=INS.last?state.transactions.filter(t=>t.date>=addDays(INS.last,-45)&&bigDeposit(t)&&!state.windfalls?.[t.id]).sort((a,b)=>b.amount-a.amount)[0]:null; if(big)alert_(`Large deposit: ${money(big.amount)} on ${big.date}. Decide where it goes before it blends in.`,"Plan it",()=>openWindfall(big));
@@ -1112,12 +1341,12 @@
     document.getElementById("backupInfo").textContent=lastBackup?`Last backup from this device: ${new Date(lastBackup).toLocaleString()}`:"No backup made from this device yet.";
     [["setCushion","cushion",INS.cushionAuto],["setHold","hold",INS.dropAuto],["setSavings","savings",null]].forEach(([id,k,auto])=>{const e=document.getElementById(id);if(document.activeElement!==e){e.value=state.settings?.[k]??"";e.placeholder=auto!==null&&auto!==undefined?`Automatic: ${auto}`:"";}});
 
-    renderTriage(unmapped); renderLedger(rangeTx); renderGoals(); renderRules();
+    renderTriage(unmapped); renderTripTriage(); renderLedger(rangeTx); renderGoals(); renderRules(); renderPeople(); renderExtra(); renderTrips();
   }
 
   function renderTriage(unmapped) {
-    document.getElementById("triageCount").textContent = unmapped.length;
-    document.getElementById("bnavTriageCount").textContent = unmapped.length;
+    document.getElementById("triageCount").textContent = unmapped.length+tripPending();
+    document.getElementById("bnavTriageCount").textContent = unmapped.length+tripPending();
     const list = document.getElementById("triageList"); list.innerHTML = "";
     if (!unmapped.length) { list.innerHTML = `<p style="color:var(--green);margin:0;">All caught up! Zero items left in Triage.</p>`; return; }
 
@@ -1200,12 +1429,14 @@
     if(sel.value!=="ALL")list=list.filter(t=>t.finalCategory===sel.value);
     if(q)list=list.filter(t=>t.description.toLowerCase().includes(q)||t.finalCategory.toLowerCase().includes(q));
     const tb=document.getElementById("ledgerBody");
-    tb.innerHTML=list.slice(0,250).map(t=>`<tr><td>${t.date.slice(2)}</td><td>${esc(t.description)}</td><td class="${t.amount<0?'amt-neg':'amt-pos'}">${t.amount<0?'-':'+'}$${Math.abs(t.amount).toFixed(2)}</td><td><span class="pill">${esc(t.finalCategory)}</span></td><td><button type="button" class="btn back-triage" data-id="${escRaw(t.id)}" style="padding:3px 7px;font-size:0.72rem;" title="Send back to Triage">&#x21A9;</button></td></tr>`).join("");
-    tb.querySelectorAll(".back-triage").forEach(b=>b.addEventListener("click",async()=>{const tx=state.transactions.find(x=>x.id===b.dataset.id);if(!tx)return;tx.finalCategory="Unexpected Expenses";tx.manual=true;tx.ruleHook=null;await dbPutTx([tx]);renderAll();}));
+    tb.innerHTML=list.slice(0,250).map(t=>`<tr><td>${t.date.slice(2)}</td><td>${esc(t.description)}</td><td class="${t.amount<0?'amt-neg':'amt-pos'}">${t.amount<0?'-':'+'}$${Math.abs(t.amount).toFixed(2)}</td><td><span class="pill">${esc(t.finalCategory)}</span>${spendOf(t)&&paidFrom(t)!==BUDGET?` <span class="pill pill-warn">${paidFrom(t)===EXTRA?"Extra":"Big bill"}</span>`:""}</td><td><button type="button" class="ed-tx" data-id="${escRaw(t.id)}" style="padding:4px 8px;font-size:0.74rem;">Edit</button></td></tr>`).join("");
+    tb.querySelectorAll(".ed-tx").forEach(b=>b.addEventListener("click",()=>openTx(b.dataset.id)));
   }
 
   function renderGoals() {
-    document.getElementById("goalsBody").innerHTML=spendable().map(c=>`<tr><td><strong>${esc(c)}</strong></td><td>${SINKING_MULT[c]?`<span class="pill pill-warn">Carries over</span>`:'<span class="pill">Monthly</span>'}</td><td><input type="number" step="10" min="0" class="inline-inp" data-c="${esc(c)}" value="${state.goals[c]??''}" style="width:95px;"/></td></tr>`).join("");
+    const b=monthlyBudget(), p=(INS.pay?.med||0)*2;
+    document.getElementById("goalSum").innerHTML=`Monthly budget <strong style="color:var(--text);">${money(b)}</strong>${p?` against two paychecks, ${money(p)}. ${b>p+1?`<span class="amt-neg">${money(b-p)} too much.</span>`:`<span class="amt-pos">It fits.</span>`}`:""} Extra money and big bills are not in this total.`;
+    document.getElementById("goalsBody").innerHTML=spendable().map(c=>`<tr data-c="${esc(c)}"><td><strong>${esc(c)}</strong>${SINKING_MULT[c]?`<div class="kpi-sub">unspent carries over</div>`:""}</td><td><input type="number" step="10" min="0" inputmode="decimal" class="inline-inp g-cap" data-c="${esc(c)}" value="${state.goals[c]??''}" aria-label="${esc(c)} cap" style="width:95px;"/></td><td>${c===TRAVEL?`<span class="pill">Extra money</span>`:`<select class="inline-inp goal-sel g-src" aria-label="${esc(c)} paid from">${Object.entries({budget:"Budget",extra:"Extra",bills:"Big bills"}).map(([k,l])=>`<option value="${k}" ${catSource(c)===k?"selected":""}>${l}</option>`).join("")}</select>`}</td><td><input type="checkbox" class="g-fix" aria-label="${esc(c)} is fixed" ${FIXED.has(c)?"checked":""}/></td></tr>`).join("");
   }
 
   const ruleUI = {key:null,dir:1,closed:new Set(),counts:null};
@@ -1234,13 +1465,14 @@
     const sc=await dbGetMeta("config",null), preR=await dbGetMeta("rules",[]), preG=await dbGetMeta("goals",{});
     if(sc)applyConfig(sc); else if(state.transactions.length)applyConfig(null,[...new Set([...state.transactions.map(t=>t.finalCategory),...Object.keys(preG||{}),...(preR||[]).map(r=>r.category)])]);
     state.config=CFG;
-    for(const k of ["settings","windfalls","stamps"])state[k]=(await dbGetMeta(k,null))||{};
-    state.schema=await dbGetMeta("schema",state.transactions.length?0:27);
+    for(const k of ["settings","windfalls","stamps","notes","covers","extra"])state[k]=(await dbGetMeta(k,null))||{}; for(const k of ["trips","plans","people"])state[k]=(await dbGetMeta(k,null))||[];
+    state.schema=await dbGetMeta("schema",state.transactions.length?0:28);
     const sr=await dbGetMeta("rules",null); state.rules=Array.isArray(sr)&&sr.length?sr:[...MASTER_RULES]; if(!sr)await dbSetMeta("rules",state.rules);
-    const sg=await dbGetMeta("goals",null); state.goals=sg||{}; const mg=state.schema<27; if(mg){const ch=migrate();await dbPutTx(ch);await dbSetMeta("rules",state.rules);await dbSetMeta("config",CFG);await dbSetMeta("schema",27);}
+    const sg=await dbGetMeta("goals",null); state.goals=sg||{}; const mg=state.schema<28;
     state.wishlist = await dbGetMeta("wishlist", []);
     state.parkingLot = await dbGetMeta("parkingLot", []);
     state.restraintSaved = await dbGetMeta("restraintSaved", 0);
+    if(mg){const ch=migrate();await dbPutTx(ch);for(const k of ["rules","goals","config","wishlist","parkingLot","schema"])await dbSetMeta(k,k==="config"?CFG:state[k]);}
     state.manualBalance = await dbGetMeta("manualBalance", null);
     state.manualBalanceDate = await dbGetMeta("manualBalanceDate", null);
     lastBackup = await dbGetMeta("lastBackup", null);
@@ -1252,7 +1484,7 @@
     document.getElementById("modeToggleBtn").addEventListener("click", () => setMobileMode(!isMobileMode()));
 
     fillCategorySelects();
-    ["simItemName","simItemPrice","simItemCat","simItemType"].forEach(id=>document.getElementById(id).addEventListener("input",runPurchaseSimulator));
+    ["simItemName","simItemPrice","simItemCat","simItemType","simPay"].forEach(id=>document.getElementById(id).addEventListener("input",runPurchaseSimulator));
     document.getElementById("simCheckBtn").addEventListener("click",runPurchaseSimulator);
     document.getElementById("setBalBtn").addEventListener("click",async()=>{const val=prompt("Current checking balance ($):",bankAnchor.balance??"");if(val===null)return;const n=parseFloat(val.replace(/[$,]/g,""));if(!isNaN(n)){state.manualBalance=n;state.manualBalanceDate=localDate();await dbSetMeta("manualBalance",n);await dbSetMeta("manualBalanceDate",state.manualBalanceDate);renderSimulatorLists();runPurchaseSimulator();}});
     document.getElementById("simAddPlannedBtn").addEventListener("click",async()=>{const name=document.getElementById("simItemName").value.trim(),price=parseFloat(document.getElementById("simItemPrice").value)||0,cat=document.getElementById("simItemCat").value;if(!name||price<=0)return;state.wishlist.unshift({name,price,category:cat,ts:Date.now()});await dbSetMeta("wishlist",state.wishlist);document.getElementById("simItemName").value="";document.getElementById("simItemPrice").value="";renderSimulatorLists();runPurchaseSimulator();});
@@ -1261,16 +1493,19 @@
 
     const today=localDate(), yr=today.slice(0,4);
     document.getElementById("startDateInput").value=`${yr}-01-01`; document.getElementById("endDateInput").value=today;
-    const setPreset=(id,s,e)=>{document.querySelectorAll(".date-group button").forEach(b=>b.classList.remove("preset-active"));document.getElementById(id).classList.add("preset-active");document.getElementById("startDateInput").value=s;document.getElementById("endDateInput").value=e;renderAll();};
+    const setPreset=(id,s,e)=>{document.querySelectorAll("#dashTab .date-group button").forEach(b=>b.classList.remove("preset-active"));document.getElementById(id).classList.add("preset-active");document.getElementById("startDateInput").value=s;document.getElementById("endDateInput").value=e;renderAll();};
     document.getElementById("presetYtd").addEventListener("click",()=>setPreset("presetYtd",`${yr}-01-01`,today));
     document.getElementById("preset90").addEventListener("click",()=>{const d=new Date();d.setDate(d.getDate()-90);setPreset("preset90",localDate(d),today);});
     document.getElementById("preset2025").addEventListener("click",()=>setPreset("preset2025","2025-01-01","2025-12-31"));
     document.getElementById("presetAll").addEventListener("click",()=>setPreset("presetAll","2000-01-01","2099-12-31"));
-    ["startDateInput","endDateInput","excludeTransfersChk","catchUpModeChk","dadJokesChk","monthPickSelect","normalChk"].forEach(id=>document.getElementById(id).addEventListener("change",renderAll));
+    ["startDateInput","endDateInput","catchUpModeChk","dadJokesChk","monthPickSelect","viewSel"].forEach(id=>document.getElementById(id).addEventListener("change",renderAll));
     const relist=()=>renderLedger(latestSummary.rangeTx||[]); document.getElementById("searchInput").addEventListener("input",relist); document.getElementById("catFilterSelect").addEventListener("change",relist);
     document.querySelectorAll("[data-proxy]").forEach(b=>b.addEventListener("click",()=>document.getElementById(b.dataset.proxy).click()));
     const dj=document.getElementById("dadJokesChk"),dj2=document.getElementById("dadJokesChk2"); dj2.addEventListener("change",()=>{dj.checked=dj2.checked;renderAll();}); dj.addEventListener("change",()=>{dj2.checked=dj.checked;});
-    document.getElementById("safeWhyBtn").addEventListener("click",explainSafe); document.getElementById("windfallBtn").addEventListener("click",()=>openWindfall(null)); document.getElementById("moreRulesBtn").addEventListener("click",()=>switchTab("rulesTab"));
+    document.getElementById("ppAdd").addEventListener("click",async()=>{const e=document.getElementById("ppName"),p=e.value.toLowerCase().trim();if(p.length<4)return showModal("Name too short",["Use the full name, for example \"john smith\"."]);
+      const hit=state.transactions.filter(t=>t.amount>0&&!t.net&&!t.ack&&/\b(zelle|venmo)\b/i.test(t.description)&&decodeEnt(t.description).toLowerCase().includes(p)&&[PAYBACK,"Unexpected Expenses"].includes(t.finalCategory));
+      if(!confirm(`Money from "${p}" will be filed as a payback from now on.${hit.length?`\n\nAlso file ${hit.length} existing deposit(s), ${money(hit.reduce((a,t)=>a+t.amount,0))}.`:""}`))return;state.people=[...new Set([...(state.people||[]),p])];await dbSetMeta("people",state.people);hit.forEach(t=>{t.finalCategory=PAYBACK;t.net=true;t.ruleHook="family payback";});await dbPutTx(hit);e.value="";renderAll();});
+    document.getElementById("safeWhyBtn").addEventListener("click",explainSafe); document.getElementById("windfallBtn").addEventListener("click",()=>openWindfall(null)); document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.go)));
     document.getElementById("saveSettingsBtn").addEventListener("click",async()=>{const o={};[["setCushion","cushion"],["setHold","hold"],["setSavings","savings"]].forEach(([id,k])=>{const v=document.getElementById(id).value.trim();if(v!==""&&isFinite(Number(v)))o[k]=Number(v);});state.settings=o;await dbSetMeta("settings",o);renderAll();showModal("Saved",["Settings updated."]);});
     document.getElementById("ruleSearch").addEventListener("input",renderRules); document.getElementById("ruleGroup").addEventListener("change",renderRules);
     [["sortKw","kw"],["sortCat","cat"],["sortUse","use"]].forEach(([id,k])=>document.getElementById(id).addEventListener("click",()=>{if(ruleUI.key===k)ruleUI.dir*=-1;else{ruleUI.key=k;ruleUI.dir=1;}renderRules();}));
@@ -1285,7 +1520,7 @@
       const d=c.dataset.drill, nm=latestSummary.numM||1;
       if(d==="worst") return openMonthAutopsy(latestSummary.worstMonth);
       if(d==="income"){
-        const rows=`<thead><tr><th>Source</th><th>Amount</th></tr></thead><tbody><tr><td>Real Income</td><td class="amt-pos">$${(latestSummary.totalIn||0).toFixed(2)}</td></tr>`+Object.entries(latestSummary.creditsByCat||{}).map(([k,v])=>`<tr><td>Not counted: deposit in ${esc(k)}</td><td style="color:var(--muted);">$${v.toFixed(2)}</td></tr>`).join("")+`<tr><td>Tax refunds less payments</td><td>${minus(latestSummary.taxNet||0)}</td></tr>`+`</tbody>`;
+        const rows=`<thead><tr><th>Source</th><th>Amount</th></tr></thead><tbody><tr><td>Counted here</td><td class="amt-pos">$${(latestSummary.totalIn||0).toFixed(2)}</td></tr>`+Object.entries(latestSummary.creditsByCat||{}).map(([k,v])=>`<tr><td>Not counted: deposit in ${esc(k)}</td><td style="color:var(--muted);">$${v.toFixed(2)}</td></tr>`).join("")+`<tr><td>Tax refunds less payments</td><td>${minus(latestSummary.taxNet||0)}</td></tr>`+`</tbody>`;
         return openTwoColModal("Income & Credits Breakdown", rows, latestSummary.months||[], [{name:"Income",data:latestSummary.incArr||[],color:"#22c55e"}], "Income Breakdown");
       }
       const rows=`<thead><tr><th>Category</th><th>Actual</th><th>${nm}m Cap</th><th>Var</th></tr></thead><tbody>`+Object.entries(latestSummary.spendByCat||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>{const cap=Number(state.goals[k]||0)*nm;return `<tr><td>${esc(k)}</td><td>$${v.toFixed(0)}</td><td>$${cap.toFixed(0)}</td><td class="${cap>0&&v>cap?'amt-neg':'amt-pos'}">${cap>0?(v>cap?'+$'+(v-cap).toFixed(0):'-$'+(cap-v).toFixed(0)):'&mdash;'}</td></tr>`;}).join("")+`</tbody>`;
@@ -1304,7 +1539,7 @@
     dz.addEventListener("drop",e=>{e.preventDefault();dz.classList.remove("dragover");if(e.dataTransfer.files.length)handleFiles(e.dataTransfer.files);});
     fi.addEventListener("change",e=>{if(e.target.files.length)handleFiles(e.target.files);e.target.value="";});
 
-    const backupText=()=>JSON.stringify({app:"ZorroBudget",version:"2.7",exportedAt:new Date().toISOString(),...state,config:CFG});
+    const backupText=()=>JSON.stringify({app:"ZorroBudget",version:"2.8",exportedAt:new Date().toISOString(),...state,config:CFG});
     const saveFile=async(txt,name)=>{const a=document.createElement("a"),u=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);lastBackup=Date.now();await dbSetMeta("lastBackup",lastBackup);renderAll();};
     const doExport=()=>saveFile(backupText(),`zorrobudget_${localDate()}.json`);
     document.getElementById("exportEncBtn").addEventListener("click",async()=>{if(!globalThis.crypto?.subtle)return showModal("Not available",["Password backups need the app's https address."]);const pw=await askPassword("Protect this backup",true);if(!pw)return;await saveFile(await encryptText(backupText(),pw),`zorrobudget_${localDate()}_locked.json`);showModal("Backup saved",["Look in your Downloads folder.","Keep the password somewhere safe. It cannot be recovered."]);});
@@ -1315,14 +1550,14 @@
     bi.addEventListener("change",e=>{if(e.target.files[0])handleFiles([e.target.files[0]]);e.target.value="";});
 
     document.getElementById("saveStagedBtn").addEventListener("click",async()=>{const e=Object.entries(stagedMap);if(!e.length)return;if(!await commitAssignments(e))return;stagedMap={};renderAll();});
-    document.getElementById("applyMediansBtn").addEventListener("click",()=>{const F=INS.full;if(!F?.length)return showModal("No history yet",["Import transactions first."]);const net={};state.transactions.forEach(t=>{const m=t.date.slice(0,7);if(!F.includes(m)||INS.oneOff.has(t.id))return;const v=spendOf(t);if(v)((net[t.finalCategory]??={})[m]=(net[t.finalCategory][m]||0)+v);});document.querySelectorAll("#goalsBody input").forEach(i=>{const v=F.map(m=>net[i.dataset.c]?.[m]||0),x=SINKING_MULT[i.dataset.c]?v.reduce((a,b)=>a+b,0)/F.length:median(v);i.value=Math.max(0,Math.round(x/5)*5);});showModal("Suggested caps filled in",["These match what you actually spent, without one-offs.","They are a starting point, not a goal. Edit them, then press Save.","Nothing has been saved yet."]);});
-    document.getElementById("saveGoalsBtn").addEventListener("click",async()=>{document.querySelectorAll("#goalsBody input").forEach(i=>state.goals[i.dataset.c]=parseFloat(i.value)||0);await dbSetMeta("goals",state.goals);renderAll();showModal("Saved",["Budget caps updated."]);});
+    document.getElementById("applyMediansBtn").addEventListener("click",()=>{const F=(INS.base||[]).filter(m=>m+"-01">=INS.reliable);if(!F.length)return showModal("No history yet",["Import transactions first."]);const net={};state.transactions.forEach(t=>{const m=budgetMonth(t);if(!F.includes(m)||INS.oneOff.has(t.id))return;const v=spendOf(t);if(v)((net[t.finalCategory]??={})[m]=(net[t.finalCategory][m]||0)+v);});document.querySelectorAll("#goalsBody .g-cap").forEach(i=>{const v=F.map(m=>net[i.dataset.c]?.[m]||0),x=SINKING_MULT[i.dataset.c]?v.reduce((a,b)=>a+b,0)/F.length:median(v);i.value=Math.max(0,Math.round(x/5)*5);});showModal("Suggested caps filled in",["These match what you actually spent, without one-offs.","They are a starting point, not a goal. Edit them, then press Save.","Nothing has been saved yet."]);});
+    document.getElementById("saveGoalsBtn").addEventListener("click",async()=>{document.querySelectorAll("#goalsBody .g-cap").forEach(i=>state.goals[i.dataset.c]=parseFloat(i.value)||0);{const R=[...document.querySelectorAll("#goalsBody tr")],pick=k=>R.filter(r=>r.querySelector(".g-src")?.value===k).map(r=>r.dataset.c);CFG.reserve=pick("bills");CFG.extraCats=[TRAVEL,...pick("extra")];CFG.fixed=R.filter(r=>r.querySelector(".g-fix").checked).map(r=>r.dataset.c);state.config=applyConfig(CFG);await dbSetMeta("config",CFG);}await dbSetMeta("goals",state.goals);renderAll();showModal("Saved",["Budget caps updated."]);});
     document.getElementById("addRuleBtn").addEventListener("click",async()=>{const kw=document.getElementById("newHookInput").value.trim().toLowerCase(),cat=document.getElementById("newCatSelect").value;if(!kw)return;if(kw.length<3)return showModal("Keyword too short",["Use at least 3 characters."]);const rules=withRules([{keyword:kw,category:cat}]),ch=ruleChanges(rules,new Set([kw]));if(!confirm(`Rule "${kw}" -> ${cat} changes ${ch.length} existing transaction(s).\n\n${describeChanges(ch)}\n\nSave it?`))return;await applyRuleChanges(rules,ch);document.getElementById("newHookInput").value="";renderAll();});
     document.getElementById("rerunRulesBtn").addEventListener("click",async()=>{const ch=ruleChanges(state.rules);if(!ch.length)return showModal("Re-Run Rules",["Nothing to change."]);if(!confirm(`Re-running rules changes ${ch.length} transaction(s):\n\n${describeChanges(ch)}\n\nContinue?`))return;await applyRuleChanges(state.rules,ch);renderAll();});
     document.getElementById("exportAiBtn").addEventListener("click",()=>{const c={};state.transactions.filter(t=>t.finalCategory==="Unexpected Expenses").forEach(t=>c[t.description]=(c[t.description]||0)+1);const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({allowedCategories:CATEGORIES,merchants:Object.entries(c).map(([description,count])=>({description,count}))},null,2)],{type:"application/json"}));a.download="ai_triage_merchants.json";a.click();});
     const aiInp=document.getElementById("aiRulesInput"); document.getElementById("importAiRulesBtn").addEventListener("click",()=>aiInp.click());
     aiInp.addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());const r=await mergeRules(d.rules);renderAll();if(r)showModal("Rules imported",[`+${r.added} rules, ${r.changed} rows changed.`]);}catch(err){showModal("Error",[err.message]);}e.target.value="";});
-    document.getElementById("clearDataBtn").addEventListener("click",async()=>{if(!confirm("Delete all data on this device? Export a backup first if you need one."))return;await dbClear();applyConfig(null);fillCategorySelects();state={transactions:[],rules:[...MASTER_RULES],goals:{},wishlist:[],parkingLot:[],restraintSaved:0,manualBalance:null,manualBalanceDate:null,config:CFG,settings:{},windfalls:{},stamps:{},schema:27};lastBackup=null;stagedMap={};renderAll();});
+    document.getElementById("clearDataBtn").addEventListener("click",async()=>{if(!confirm("Delete all data on this device? Export a backup first if you need one."))return;await dbClear();applyConfig(null);fillCategorySelects();state={transactions:[],rules:[...MASTER_RULES],goals:{},wishlist:[],parkingLot:[],restraintSaved:0,manualBalance:null,manualBalanceDate:null,config:CFG,settings:{},windfalls:{},stamps:{},schema:28,trips:[],notes:{},covers:{},plans:[],people:[],extra:{}};lastBackup=null;stagedMap={};renderAll();});
 
     document.getElementById("importStatus").textContent=`Ready: ${state.transactions.length} rows \u2022 ${state.rules.length} rules.`;
     renderAll();
